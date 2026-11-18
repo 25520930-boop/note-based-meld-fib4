@@ -1,0 +1,4 @@
+to hop: 200000
+lech giua calculator dong bang va cai dat doc lap (cung quy tac lam tron): 0
+diem tho dung .5 (np.round half-to-even co the khac half-up): 1
+doi diem neu lam tron 2 buoc (0,1 roi so nguyen) thay vi 1 buoc: 7603 (3.80%)

@@ -1,0 +1,15 @@
+split=test_heldout N=480 (Condition 1, end-to-end)
+--- qwen3:4b | dong loi=0 ---
+  MELD e2e       N=200/480 (phu 41.7%)  MAE=4.59  MedAE=4.00  bias=+1.86  tier_giu=60.0%  over/under=54/26  p_sign=0.00232
+  FIB4 e2e       N=196/480 (phu 40.8%)  MAE=7.01  MedAE=3.93  bias=-6.61  tier_giu=15.8%  over/under=9/156  p_sign=9.07e-36
+  MELD so hoc: dung 14/104 (CHINH)  phu 39/104  MAE(bao vs calculator)=3.65  bao diem du thieu dau vao=96  bo diem du du dau vao=14
+  FIB4 so hoc: dung 0/134 (CHINH)  phu 2/134  MAE(bao vs calculator)=10.47  bao diem du thieu dau vao=62  bo diem du du dau vao=50
+  MELD cong thuc (diem bao, du 5 lab): MELD-Na=4, MELD_3.0=20, MELD_goc=4, khong_khop=54, khong_xac_dinh=22
+  FIB4 cong thuc (diem bao, du 3 lab): khac=134
+--- qwen3:14b | dong loi=0 ---
+  MELD e2e       N=109/480 (phu 22.7%)  MAE=3.91  MedAE=3.00  bias=+2.55  tier_giu=74.3%  over/under=20/8  p_sign=0.0357
+  FIB4 e2e       N=89/480 (phu 18.5%)  MAE=7.64  MedAE=4.63  bias=-6.51  tier_giu=42.7%  over/under=4/47  p_sign=2.42e-10
+  MELD so hoc: dung 5/54 (CHINH)  phu 13/54  MAE(bao vs calculator)=3.74  bao diem du thieu dau vao=55  bo diem du du dau vao=23
+  FIB4 so hoc: dung 0/88 (CHINH)  phu 7/88  MAE(bao vs calculator)=8.17  bao diem du thieu dau vao=1  bo diem du du dau vao=103
+  MELD cong thuc (diem bao, du 5 lab): MELD-Na=1, MELD_3.0=10, MELD_goc=4, khong_khop=36, khong_xac_dinh=3
+  FIB4 cong thuc (diem bao, du 3 lab): khac=86, khop_bo_can_ALT=1, khop_dao_AST_ALT=1

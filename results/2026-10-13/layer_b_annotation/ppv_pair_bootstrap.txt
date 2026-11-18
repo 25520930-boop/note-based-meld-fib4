@@ -1,0 +1,25 @@
+Cluster bootstrap by PAIR of PPV(TEMPORAL_ERROR), split=test_heldout
+pairs with >=1 adjudicated TEMPORAL_ERROR label (resampled units): 40; pending (not used): 0
+B=2000, seed=20261015; CI = percentile 2.5/97.5; resample = draw 40 pairs with replacement
+PPV = adjudicated 'earlier value in note' / TEMPORAL_ERROR labels (ratio of weighted sums; corrections applied)
+statistic        labels  pairs      PPV     95% pair-boot  dropped
+pooled (all)         87     40    62.1%      [44.3, 81.3]        0
+excl qwen3:1.7b      57     22    49.1%      [26.9, 75.0]        0
+qwen3:1.7b           30     30    86.7%      [74.1, 97.0]        0
+qwen3:4b             14     14    42.9%      [16.7, 69.2]        0
+qwen3:8b              8      8    37.5%       [0.0, 75.0]        0
+qwen3:14b            13     13    53.8%      [27.3, 80.0]        0
+gemma3:12b            9      9    33.3%       [0.0, 66.7]        0
+llama3.1:8b          13     13    69.2%      [41.7, 92.3]        0
+
+SECONDARY: share of TEMPORAL_ERROR labels whose predicted value the adjudicator judged to be the LATEST value in the note (source code 'latest'); same resamples
+statistic        labels  pairs    share     95% pair-boot  dropped
+pooled (all)         87     40    33.3%      [14.1, 51.7]        0
+excl qwen3:1.7b      57     22    49.1%      [22.7, 71.4]        0
+qwen3:1.7b           30     30     3.3%       [0.0, 10.4]        0
+qwen3:4b             14     14    50.0%      [22.2, 75.0]        0
+qwen3:8b              8      8    62.5%     [25.0, 100.0]        0
+qwen3:14b            13     13    46.2%      [20.0, 72.7]        0
+gemma3:12b            9      9    66.7%     [33.3, 100.0]        0
+llama3.1:8b          13     13    30.8%       [7.7, 58.3]        0
+pairs = pairs contributing >=1 label to the statistic; dropped = resamples with no label for the statistic (not used)

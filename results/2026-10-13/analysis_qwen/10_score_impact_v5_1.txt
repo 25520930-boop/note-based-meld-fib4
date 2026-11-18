@@ -1,0 +1,183 @@
+split=test_heldout N=480 num_ctx=16384 B=2000 seed=2026
+MELD 3.0 tier <=14/15-24/>=25; FIB-4 tier <1,30/1,30-2,67/>2,67.
+LUU Y: p_sign = sign test over/under, chi MO TA (DESCRIPTIVE), khong phai kiem dinh suy luan.
+CI 95% = bootstrap percentile theo note (co hoan lai), seed co dinh.
+--- qwen3:1.7b | dong loi=0 | chua chay=0 ---
+--- qwen3:4b | dong loi=0 | chua chay=0 ---
+--- qwen3:8b | dong loi=0 | chua chay=0 ---
+--- qwen3:14b | dong loi=0 | chua chay=0 ---
+
+===== MELD 3.0 =====
+
+[PRIMARY | pure | note-only] N_gt (oracle tinh duoc) = 480
+  (a) Theo tung model (cov = N/N_gt):
+  qwen3:1.7b         cov=22.7% (109/480) | MAE=10.04 [8.16, 12.02] | MedAE=4.00 [3.00, 7.00] | bias=+8.61 | tier_giu=53.2% [44.0, 62.4]% | over/under=41/10 | p_sign(DESC)=0.000
+  qwen3:4b           cov=11.0% (53/480) | MAE=2.34 [1.40, 3.49] | MedAE=1.00 [0.00, 1.00] | bias=+0.11 | tier_giu=81.1% [69.8, 90.6]% | over/under=5/5 | p_sign(DESC)=1.000
+  qwen3:8b           cov=14.0% (67/480) | MAE=1.90 [1.28, 2.66] | MedAE=1.00 [0.00, 2.00] | bias=-0.10 | tier_giu=86.6% [77.6, 94.0]% | over/under=3/6 | p_sign(DESC)=0.508
+  qwen3:14b          cov=10.0% (48/480) | MAE=2.23 [1.27, 3.40] | MedAE=1.00 [0.00, 1.50] | bias=-0.02 | tier_giu=91.7% [83.3, 97.9]% | over/under=2/2 | p_sign(DESC)=1.000
+  (b) TAP CHUNG: oracle + tat ca 4 model deu tinh duoc: N=26 (tren N_gt=480)
+  qwen3:1.7b         tap chung | MAE=3.31 [1.88, 5.46] | MedAE=2.00 [1.00, 3.50] | bias=+1.23 | tier_giu=73.1% [53.8, 88.5]% | over/under=3/4 | p_sign(DESC)=1.000
+  qwen3:4b           tap chung | MAE=1.35 [0.73, 2.00] | MedAE=1.00 [0.00, 2.00] | bias=+0.27 | tier_giu=100.0% [100.0, 100.0]% | over/under=0/0 | p_sign(DESC)=NA
+  qwen3:8b           tap chung | MAE=1.12 [0.62, 1.62] | MedAE=1.00 [0.00, 1.50] | bias=-0.04 | tier_giu=100.0% [100.0, 100.0]% | over/under=0/0 | p_sign(DESC)=NA
+  qwen3:14b          tap chung | MAE=1.38 [0.65, 2.31] | MedAE=1.00 [0.00, 1.50] | bias=+0.46 | tier_giu=100.0% [100.0, 100.0]% | over/under=0/0 | p_sign(DESC)=NA
+  (c) INTENTION-TO-SCORE: mau so = moi note co diem oracle; model khong tinh duoc = KHONG giu tier
+  qwen3:1.7b         giu tier = 58/480 = 12.1% [9.2, 15.0]%
+  qwen3:4b           giu tier = 43/480 = 9.0% [6.5, 11.5]%
+  qwen3:8b           giu tier = 58/480 = 12.1% [9.2, 15.0]%
+  qwen3:14b          giu tier = 44/480 = 9.2% [6.7, 11.7]%
+  Bang chuyen tier (so dem, chi tren note model tinh duoc):
+    qwen3:1.7b:
+      (hang=GT tier 0/1/2, cot=pred tier 0/1/2)
+      GT 0:   19    4   18
+      GT 1:    3   17   19
+      GT 2:    0    7   22
+    qwen3:4b:
+      (hang=GT tier 0/1/2, cot=pred tier 0/1/2)
+      GT 0:   13    3    0
+      GT 1:    1   16    2
+      GT 2:    0    4   14
+    qwen3:8b:
+      (hang=GT tier 0/1/2, cot=pred tier 0/1/2)
+      GT 0:   21    0    0
+      GT 1:    1   21    3
+      GT 2:    0    5   16
+    qwen3:14b:
+      (hang=GT tier 0/1/2, cot=pred tier 0/1/2)
+      GT 0:   14    0    0
+      GT 1:    0   15    2
+      GT 2:    0    2   15
+
+[ABLATION | hybrid | oracle-assisted ablation: INR / platelet from structured data] N_gt (oracle tinh duoc) = 480
+  hybrid MELD = LLM + INR oracle
+  (a) Theo tung model (cov = N/N_gt):
+  qwen3:1.7b         cov=86.5% (415/480) | MAE=1.68 [1.44, 1.93] | MedAE=1.00 [1.00, 1.00] | bias=+0.80 | tier_giu=86.0% [82.4, 89.2]% | over/under=41/17 | p_sign(DESC)=0.002
+  qwen3:4b           cov=79.6% (382/480) | MAE=0.62 [0.43, 0.84] | MedAE=0.00 [0.00, 0.00] | bias=+0.03 | tier_giu=95.0% [92.7, 97.1]% | over/under=12/7 | p_sign(DESC)=0.359
+  qwen3:8b           cov=75.6% (363/480) | MAE=0.53 [0.38, 0.68] | MedAE=0.00 [0.00, 0.00] | bias=+0.19 | tier_giu=96.1% [93.9, 98.1]% | over/under=9/5 | p_sign(DESC)=0.424
+  qwen3:14b          cov=72.3% (347/480) | MAE=0.46 [0.32, 0.61] | MedAE=0.00 [0.00, 0.00] | bias=+0.10 | tier_giu=96.8% [94.8, 98.6]% | over/under=7/4 | p_sign(DESC)=0.549
+  (b) TAP CHUNG: oracle + tat ca 4 model deu tinh duoc: N=303 (tren N_gt=480)
+  qwen3:1.7b         tap chung | MAE=1.32 [1.09, 1.57] | MedAE=1.00 [0.00, 1.00] | bias=+0.59 | tier_giu=88.8% [85.1, 92.1]% | over/under=24/10 | p_sign(DESC)=0.024
+  qwen3:4b           tap chung | MAE=0.41 [0.28, 0.57] | MedAE=0.00 [0.00, 0.00] | bias=+0.19 | tier_giu=97.0% [95.0, 98.7]% | over/under=8/1 | p_sign(DESC)=0.039
+  qwen3:8b           tap chung | MAE=0.45 [0.31, 0.61] | MedAE=0.00 [0.00, 0.00] | bias=+0.16 | tier_giu=97.4% [95.4, 99.0]% | over/under=6/2 | p_sign(DESC)=0.289
+  qwen3:14b          tap chung | MAE=0.43 [0.30, 0.59] | MedAE=0.00 [0.00, 0.00] | bias=+0.15 | tier_giu=97.7% [95.7, 99.0]% | over/under=6/1 | p_sign(DESC)=0.125
+  (c) INTENTION-TO-SCORE: mau so = moi note co diem oracle; model khong tinh duoc = KHONG giu tier
+  qwen3:1.7b         giu tier = 357/480 = 74.4% [70.4, 78.1]%
+  qwen3:4b           giu tier = 363/480 = 75.6% [71.7, 79.4]%
+  qwen3:8b           giu tier = 349/480 = 72.7% [68.8, 76.7]%
+  qwen3:14b          giu tier = 336/480 = 70.0% [66.0, 74.2]%
+  Bang chuyen tier (so dem, chi tren note model tinh duoc):
+    qwen3:1.7b:
+      (hang=GT tier 0/1/2, cot=pred tier 0/1/2)
+      GT 0:  202   23    0
+      GT 1:    4  107   18
+      GT 2:    1   12   48
+    qwen3:4b:
+      (hang=GT tier 0/1/2, cot=pred tier 0/1/2)
+      GT 0:  200    9    0
+      GT 1:    1  116    3
+      GT 2:    1    5   47
+    qwen3:8b:
+      (hang=GT tier 0/1/2, cot=pred tier 0/1/2)
+      GT 0:  192    5    0
+      GT 1:    0  111    4
+      GT 2:    0    5   46
+    qwen3:14b:
+      (hang=GT tier 0/1/2, cot=pred tier 0/1/2)
+      GT 0:  189    4    0
+      GT 1:    1  105    3
+      GT 2:    0    3   42
+
+===== FIB-4 =====
+
+[PRIMARY | pure | note-only] N_gt (oracle tinh duoc) = 480
+  CHI SO LOI CHINH FIB-4: mean|log(pred/oracle)| va MedAE; MAE chi la phu.
+  (a) Theo tung model (cov = N/N_gt):
+  qwen3:1.7b         cov=71.9% (345/480) | logMAE=1.08 [0.96, 1.21] n=345 | MedAE=2.35 [1.96, 2.91] | MAE(phu)=25.72 [12.75, 46.85] | bias=+18.91 | tier_giu=60.9% [55.7, 65.8]% | over/under=88/47 | p_sign(DESC)=0.001
+  qwen3:4b           cov=42.1% (202/480) | logMAE=0.27 [0.19, 0.36] n=202 | MedAE=0.00 [0.00, 0.00] | MAE(phu)=4.75 [1.79, 9.18] | bias=-1.17 | tier_giu=91.6% [87.6, 95.5]% | over/under=14/3 | p_sign(DESC)=0.013
+  qwen3:8b           cov=48.3% (232/480) | logMAE=0.32 [0.24, 0.42] n=232 | MedAE=0.01 [0.00, 0.15] | MAE(phu)=4.94 [2.07, 8.79] | bias=-0.24 | tier_giu=86.2% [81.9, 90.5]% | over/under=29/3 | p_sign(DESC)=0.000
+  qwen3:14b          cov=40.2% (193/480) | logMAE=0.21 [0.13, 0.29] n=193 | MedAE=0.00 [0.00, 0.00] | MAE(phu)=4.21 [1.37, 8.65] | bias=-1.59 | tier_giu=93.3% [89.6, 96.4]% | over/under=9/4 | p_sign(DESC)=0.267
+  (b) TAP CHUNG: oracle + tat ca 4 model deu tinh duoc: N=156 (tren N_gt=480)
+  qwen3:1.7b         tap chung | logMAE=0.53 [0.42, 0.64] n=156 | MedAE=1.71 [1.08, 2.53] | MAE(phu)=11.21 [5.23, 19.14] | bias=+1.76 | tier_giu=85.9% [80.1, 91.0]% | over/under=13/9 | p_sign(DESC)=0.523
+  qwen3:4b           tap chung | logMAE=0.14 [0.08, 0.22] n=156 | MedAE=0.00 [0.00, 0.00] | MAE(phu)=4.02 [0.83, 9.09] | bias=-2.98 | tier_giu=95.5% [92.3, 98.7]% | over/under=6/1 | p_sign(DESC)=0.125
+  qwen3:8b           tap chung | logMAE=0.13 [0.07, 0.20] n=156 | MedAE=0.00 [0.00, 0.00] | MAE(phu)=3.86 [0.70, 8.91] | bias=-2.91 | tier_giu=96.2% [92.9, 98.7]% | over/under=5/1 | p_sign(DESC)=0.219
+  qwen3:14b          tap chung | logMAE=0.15 [0.07, 0.23] n=156 | MedAE=0.00 [0.00, 0.00] | MAE(phu)=4.26 [0.90, 9.37] | bias=-2.73 | tier_giu=96.2% [92.9, 98.7]% | over/under=4/2 | p_sign(DESC)=0.688
+  (c) INTENTION-TO-SCORE: mau so = moi note co diem oracle; model khong tinh duoc = KHONG giu tier
+  qwen3:1.7b         giu tier = 210/480 = 43.8% [39.4, 48.3]%
+  qwen3:4b           giu tier = 185/480 = 38.5% [34.4, 42.9]%
+  qwen3:8b           giu tier = 200/480 = 41.7% [37.1, 46.0]%
+  qwen3:14b          giu tier = 180/480 = 37.5% [33.3, 41.7]%
+  Bang chuyen tier (so dem, chi tren note model tinh duoc):
+    qwen3:1.7b:
+      (hang=GT tier 0/1/2, cot=pred tier 0/1/2)
+      GT 0:   24   14   34
+      GT 1:   11    8   40
+      GT 2:   11   25  178
+    qwen3:4b:
+      (hang=GT tier 0/1/2, cot=pred tier 0/1/2)
+      GT 0:   20    4    3
+      GT 1:    0   10    7
+      GT 2:    0    3  155
+    qwen3:8b:
+      (hang=GT tier 0/1/2, cot=pred tier 0/1/2)
+      GT 0:   29   10    6
+      GT 1:    1   16   13
+      GT 2:    0    2  155
+    qwen3:14b:
+      (hang=GT tier 0/1/2, cot=pred tier 0/1/2)
+      GT 0:   21    3    2
+      GT 1:    1   11    4
+      GT 2:    1    2  148
+
+[ABLATION | hybrid | oracle-assisted ablation: INR / platelet from structured data] N_gt (oracle tinh duoc) = 480
+  hybrid FIB-4 = LLM AST/ALT + platelet oracle
+  CHI SO LOI CHINH FIB-4: mean|log(pred/oracle)| va MedAE; MAE chi la phu.
+  (a) Theo tung model (cov = N/N_gt):
+  qwen3:1.7b         cov=93.8% (450/480) | logMAE=0.53 [0.47, 0.59] n=450 | MedAE=0.80 [0.58, 1.04] | MAE(phu)=4.89 [3.27, 7.11] | bias=+0.78 | tier_giu=76.9% [72.9, 80.7]% | over/under=69/35 | p_sign(DESC)=0.001
+  qwen3:4b           cov=90.8% (436/480) | logMAE=0.11 [0.08, 0.15] n=436 | MedAE=0.00 [0.00, 0.00] | MAE(phu)=1.46 [0.66, 2.40] | bias=-0.76 | tier_giu=95.9% [93.8, 97.5]% | over/under=15/3 | p_sign(DESC)=0.008
+  qwen3:8b           cov=77.3% (371/480) | logMAE=0.09 [0.05, 0.12] n=371 | MedAE=0.00 [0.00, 0.00] | MAE(phu)=1.40 [0.51, 2.52] | bias=-0.83 | tier_giu=97.3% [95.7, 98.9]% | over/under=8/2 | p_sign(DESC)=0.109
+  qwen3:14b          cov=89.4% (429/480) | logMAE=0.10 [0.07, 0.13] n=429 | MedAE=0.00 [0.00, 0.00] | MAE(phu)=1.47 [0.66, 2.48] | bias=-0.68 | tier_giu=96.5% [94.6, 98.1]% | over/under=12/3 | p_sign(DESC)=0.035
+  (b) TAP CHUNG: oracle + tat ca 4 model deu tinh duoc: N=361 (tren N_gt=480)
+  qwen3:1.7b         tap chung | logMAE=0.50 [0.44, 0.58] n=361 | MedAE=0.69 [0.50, 0.93] | MAE(phu)=4.86 [2.92, 7.55] | bias=+1.30 | tier_giu=78.4% [74.0, 82.5]% | over/under=51/27 | p_sign(DESC)=0.009
+  qwen3:4b           tap chung | logMAE=0.08 [0.05, 0.11] n=361 | MedAE=0.00 [0.00, 0.00] | MAE(phu)=1.19 [0.38, 2.27] | bias=-0.67 | tier_giu=97.2% [95.6, 98.9]% | over/under=8/2 | p_sign(DESC)=0.109
+  qwen3:8b           tap chung | logMAE=0.08 [0.05, 0.12] n=361 | MedAE=0.00 [0.00, 0.00] | MAE(phu)=1.43 [0.54, 2.56] | bias=-0.86 | tier_giu=97.5% [95.8, 98.9]% | over/under=7/2 | p_sign(DESC)=0.180
+  qwen3:14b          tap chung | logMAE=0.08 [0.05, 0.11] n=361 | MedAE=0.00 [0.00, 0.00] | MAE(phu)=1.37 [0.51, 2.48] | bias=-0.60 | tier_giu=97.5% [95.8, 98.9]% | over/under=7/2 | p_sign(DESC)=0.180
+  (c) INTENTION-TO-SCORE: mau so = moi note co diem oracle; model khong tinh duoc = KHONG giu tier
+  qwen3:1.7b         giu tier = 346/480 = 72.1% [67.9, 76.0]%
+  qwen3:4b           giu tier = 418/480 = 87.1% [84.0, 90.0]%
+  qwen3:8b           giu tier = 361/480 = 75.2% [71.2, 78.8]%
+  qwen3:14b          giu tier = 414/480 = 86.2% [82.9, 89.2]%
+  Bang chuyen tier (so dem, chi tren note model tinh duoc):
+    qwen3:1.7b:
+      (hang=GT tier 0/1/2, cot=pred tier 0/1/2)
+      GT 0:   74   20   22
+      GT 1:    8   48   27
+      GT 2:    6   21  224
+    qwen3:4b:
+      (hang=GT tier 0/1/2, cot=pred tier 0/1/2)
+      GT 0:  107    7    3
+      GT 1:    0   71    5
+      GT 2:    0    3  240
+    qwen3:8b:
+      (hang=GT tier 0/1/2, cot=pred tier 0/1/2)
+      GT 0:  100    1    2
+      GT 1:    0   58    5
+      GT 2:    0    2  203
+    qwen3:14b:
+      (hang=GT tier 0/1/2, cot=pred tier 0/1/2)
+      GT 0:  108    6    2
+      GT 1:    0   70    4
+      GT 2:    0    3  236
+
+===== MELD: DO NHAY LAM TRON (PRIMARY = calculator dong bang, 1 buoc) =====
+  2 buoc = raw lam tron half-up 0,1 roi half-up ve so nguyen, kep [6,40].
+  'half-up 1 buoc' chi de tach tac dong rieng cua quy tac lam tron (calculator dung half-even).
+  Kiem tra cai dat doc lap (raw + np.round) vs calculator dong bang: lech = 0 tren 2264 diem (oracle + moi model x 2 dieu kien; ky vong 0)
+  ORACLE (N=480): diem doi khi 2 buoc = 11 (2.3%); tier doi = 1 (0.2%); rieng quy tac half-up 1 buoc doi diem = 0
+  Tier agreement theo model (cung quy tac ca hai ben; cot 1 buoc = PRIMARY):
+    pure    qwen3:1.7b         N=109: 1 buoc (PRIMARY)=53.2%  2 buoc=53.2%
+    pure    qwen3:4b           N=53: 1 buoc (PRIMARY)=81.1%  2 buoc=81.1%
+    pure    qwen3:8b           N=67: 1 buoc (PRIMARY)=86.6%  2 buoc=85.1%
+    pure    qwen3:14b          N=48: 1 buoc (PRIMARY)=91.7%  2 buoc=91.7%
+    hybrid  qwen3:1.7b         N=415: 1 buoc (PRIMARY)=86.0%  2 buoc=86.3%
+    hybrid  qwen3:4b           N=382: 1 buoc (PRIMARY)=95.0%  2 buoc=95.3%
+    hybrid  qwen3:8b           N=363: 1 buoc (PRIMARY)=96.1%  2 buoc=96.1%
+    hybrid  qwen3:14b          N=347: 1 buoc (PRIMARY)=96.8%  2 buoc=96.8%

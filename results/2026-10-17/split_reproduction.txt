@@ -1,0 +1,9 @@
+split: n=500, dev=20, nhan={'test_heldout': 480, 'dev_tuning': 20}
+cohort: n=500; note_id trong cohort nhung khong co trong split=0; nguoc lai=0
+pandas 2.3.3
+== thu tu dong: mimic_cohort_500.csv (n dong=500, duy nhat=500) ==
+  sample(n=20, random_state=42) trung tap dev hien hanh: 20/20  -> TAI LAP DUNG
+  trong 200 dong dau: dev=9, khong-dev=191
+== thu tu dong: mimic_cohort_split_500.csv (n dong=500, duy nhat=500) ==
+  sample(n=20, random_state=42) trung tap dev hien hanh: 20/20  -> TAI LAP DUNG
+  trong 200 dong dau: dev=9, khong-dev=191

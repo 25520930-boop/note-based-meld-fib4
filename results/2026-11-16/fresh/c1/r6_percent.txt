@@ -1,0 +1,4 @@
+goc results/2026-10-13/c1_heldout/eval_c1_heldout.txt:5 MELD dung tuyet doi 13/84 = 15.5%
+goc results/2026-10-13/c1_heldout/eval_c1_heldout.txt:12 MELD dung tuyet doi 5/51 = 9.8%
+moi results/2026-11-16/fresh/c1/eval_c1_heldout.txt:5 MELD dung tuyet doi 14/104 = 13.5%
+moi results/2026-11-16/fresh/c1/eval_c1_heldout.txt:12 MELD dung tuyet doi 5/54 = 9.3%

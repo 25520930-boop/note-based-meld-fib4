@@ -1,0 +1,68 @@
+split=test_heldout subset_notes=100 num_ctx=16384 B=2000 seed=2026
+qwen3:8b: LengthLimit (thinking cham gioi han token) = 24/100
+
+=== qwen3:8b | split=test_heldout | notes trong mau con=100 | B=2000 seed=2026 ===
+PRE-REGISTERED SECONDARY EXPERIMENT (DECISIONS 2026-10-11): thinking on vs off, prompt v5.0.
+Outcome CHINH: hieu TEMPORAL A (T/(M+T)) pooled-7 (7 bien khong platelet), on - off.
+Ket qua theo tung bien: MO TA (descriptive, khong phai ket luan xac nhan). Platelet: bao cao rieng.
+
+[CHINH: pooled-7 (khong platelet)] (gop 7 bien)
+  Match|GROUNDED  off= 0.884 on= 0.653 diff=-0.231 CI95=[-0.333,-0.142]  [G off/on=481/481]
+  Temp A T/(M+T)  off= 0.075 on= 0.107 diff=+0.032 CI95=[-0.003,+0.070]  [T/(M+T) off=35/466 on=39/363]
+  Temp B T/G      off= 0.073 on= 0.081 diff=+0.008 CI95=[-0.021,+0.036]
+  Match discordant (GROUNDED): gained=15 lost=126; loi model off/on=0/168
+
+--- Theo tung bien (MO TA) ---
+
+[creatinine] (khong-NO_GT=100)
+  Match|GROUNDED  off= 0.966 on= 0.701 diff=-0.264 CI95=[-0.360,-0.172]  [G off/on=87/87]
+  Temp A T/(M+T)  off= 0.034 on= 0.061 diff=+0.027 CI95=[-0.017,+0.078]  [T/(M+T) off=3/89 on=4/66]
+  Temp B T/G      off= 0.034 on= 0.046 diff=+0.011 CI95=[-0.024,+0.056]
+  Match discordant: gained=0 lost=23; loi off/on=0/24
+
+[bilirubin] (khong-NO_GT=100)
+  Match|GROUNDED  off= 0.829 on= 0.659 diff=-0.171 CI95=[-0.282,-0.062]  [G off/on=82/82]
+  Temp A T/(M+T)  off= 0.105 on= 0.115 diff=+0.009 CI95=[-0.023,+0.042]  [T/(M+T) off=8/76 on=7/61]
+  Temp B T/G      off= 0.098 on= 0.085 diff=-0.012 CI95=[-0.038,+0.000]
+  Match discordant: gained=4 lost=18; loi off/on=0/24
+
+[sodium] (khong-NO_GT=100)
+  Match|GROUNDED  off= 0.897 on= 0.628 diff=-0.269 CI95=[-0.372,-0.173]  [G off/on=78/78]
+  Temp A T/(M+T)  off= 0.103 on= 0.140 diff=+0.038 CI95=[-0.029,+0.118]  [T/(M+T) off=8/78 on=8/57]
+  Temp B T/G      off= 0.103 on= 0.103 diff=+0.000 CI95=[-0.060,+0.062]
+  Match discordant: gained=0 lost=21; loi off/on=0/24
+
+[inr] (khong-NO_GT=100)
+  Match|GROUNDED  off= 0.692 on= 0.462 diff=-0.231 CI95=[-0.625,+0.167]  [G off/on=13/13]
+  Temp A T/(M+T)  off= 0.091 on= 0.176 diff=+0.086 CI95=[-0.105,+0.285]  [T/(M+T) off=1/11 on=3/17]
+  Temp B T/G      off= 0.077 on= 0.231 diff=+0.154 CI95=[+0.000,+0.375]
+  Match discordant: gained=2 lost=5; loi off/on=0/24
+
+[albumin] (khong-NO_GT=100)
+  Match|GROUNDED  off= 0.972 on= 0.694 diff=-0.278 CI95=[-0.390,-0.174]  [G off/on=72/72]
+  Temp A T/(M+T)  off= 0.027 on= 0.056 diff=+0.028 CI95=[-0.022,+0.091]  [T/(M+T) off=2/73 on=3/54]
+  Temp B T/G      off= 0.028 on= 0.042 diff=+0.014 CI95=[-0.029,+0.063]
+  Match discordant: gained=0 lost=20; loi off/on=0/24
+
+[alt] (khong-NO_GT=100)
+  Match|GROUNDED  off= 0.853 on= 0.640 diff=-0.213 CI95=[-0.333,-0.095]  [G off/on=75/75]
+  Temp A T/(M+T)  off= 0.085 on= 0.111 diff=+0.027 CI95=[-0.034,+0.095]  [T/(M+T) off=6/71 on=6/54]
+  Temp B T/G      off= 0.080 on= 0.080 diff=+0.000 CI95=[-0.052,+0.053]
+  Match discordant: gained=4 lost=20; loi off/on=0/24
+
+[ast] (khong-NO_GT=100)
+  Match|GROUNDED  off= 0.811 on= 0.622 diff=-0.189 CI95=[-0.316,-0.068]  [G off/on=74/74]
+  Temp A T/(M+T)  off= 0.103 on= 0.148 diff=+0.045 CI95=[-0.009,+0.110]  [T/(M+T) off=7/68 on=8/54]
+  Temp B T/G      off= 0.095 on= 0.108 diff=+0.014 CI95=[-0.029,+0.059]
+  Match discordant: gained=5 lost=19; loi off/on=0/24
+
+[platelet (ngoai pooled-7, mo ta rieng)] (khong-NO_GT=100)
+  Match|GROUNDED  off= 0.846 on= 0.615 diff=-0.231 CI95=[-0.407,-0.080]  [G off/on=26/26]
+  Temp A T/(M+T)  off= 0.120 on= 0.158 diff=+0.038 CI95=[+0.000,+0.103]  [T/(M+T) off=3/25 on=3/19]
+  Temp B T/G      off= 0.115 on= 0.115 diff=+0.000 CI95=[+0.000,+0.000]
+  Match discordant: gained=0 lost=6; loi off/on=0/24
+
+--- Latency va eval_count (trung vi, off vs on) ---
+  latency_s median off=43.2 on=212.8
+  eval_count median off=68 on=2076
+  thinking_chars median (on)=5909; so note thinking_chars=0: 0

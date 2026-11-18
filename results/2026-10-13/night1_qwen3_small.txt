@@ -1,0 +1,29 @@
+split=test_heldout notes=480 prompt=v5.0 num_ctx=16384
+--- qwen3:1.7b ---
+notes=480 attempts=480 digest=8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7 n_digests=1 quant=Q4_K_M ollama=0.40.2 n_ollama_versions=1
+errors: 0
+ok=480; near_ctx_limit=0
+null_per_var (trong ok): {'creatinine': 0, 'bilirubin': 65, 'sodium': 0, 'inr': 364, 'albumin': 6, 'ast': 23, 'alt': 22, 'platelet': 116}
+prompt_eval_count min/median/max: 1529/4609/11933
+prompt_eval_count lan goi dau / median cac lan sau: 5513/4607
+ky_tu/token (median, xap xi): 2.44
+latency_s median/max: 9.2/31.0
+--- qwen3:4b ---
+notes=480 attempts=480 digest=359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7 n_digests=1 quant=Q4_K_M ollama=0.40.2 n_ollama_versions=1
+errors: 0
+ok=480; near_ctx_limit=0
+null_per_var (trong ok): {'creatinine': 18, 'bilirubin': 40, 'sodium': 21, 'inr': 419, 'albumin': 88, 'ast': 44, 'alt': 43, 'platelet': 265}
+prompt_eval_count min/median/max: 1523/4603/11927
+prompt_eval_count lan goi dau / median cac lan sau: 5507/4601
+ky_tu/token (median, xap xi): 2.44
+latency_s median/max: 22.7/78.8
+--- qwen3:8b ---
+notes=480 attempts=480 digest=500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41 n_digests=1 quant=Q4_K_M ollama=0.40.2 n_ollama_versions=1
+errors: 0
+ok=480; near_ctx_limit=0
+null_per_var (trong ok): {'creatinine': 19, 'bilirubin': 73, 'sodium': 21, 'inr': 402, 'albumin': 89, 'ast': 109, 'alt': 75, 'platelet': 197}
+prompt_eval_count min/median/max: 1529/4609/11933
+prompt_eval_count lan goi dau / median cac lan sau: 5513/4607
+ky_tu/token (median, xap xi): 2.44
+latency_s median/max: 45.1/1074.2
+ollama ps: size_bytes=7853456752 size_vram_bytes=7853456752

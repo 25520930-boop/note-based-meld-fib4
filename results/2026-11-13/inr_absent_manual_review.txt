@@ -1,0 +1,6 @@
+G1 2026-11-13: manual read of test notes with INR ground_type ABSENT (no INR keyword), reported by the user (annotator 1) in chat; counts only.
+sample: 20 notes drawn at random (seed 20261107) from the 343 ABSENT test notes by scripts/inr_absent_review_html.py --allow-heldout
+question per note: is an INR value written in another form (not caught by the keyword list)?
+result: yes=0 of 20; no=20 of 20; unclear=0 of 20
+rule applied (agreed in chat before the count was reported): PTT or PT alone without an INR value = no
+reader: annotator 1 (the author), not blinded to the purpose; single reader; descriptive check of the label, not used to change prompt, taxonomy or keyword list

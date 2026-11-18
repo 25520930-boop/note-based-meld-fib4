@@ -1,0 +1,20 @@
+Layer B inter-rater (annotator 1 round 1 vs annotator 2 round 2); tolerance 0.1
+notes fully annotated by annotator 1: 50; by annotator 2: 50; by both: 50; pairs: 400
+
+PRIMARY pooled: exact agreement 374/400 = 0.935 (note-bootstrap 95% CI 0.897-0.963); kappa (absent vs present) 0.905 (95% CI 0.841-0.956)
+SECONDARY both present: 295 pairs; value agreement 283/295 = 0.959
+discordance: both absent 91; absent/present mismatch 14; both present but values differ 12
+excluding pairs flagged uncertain by either: 374/399 = 0.937; kappa 0.912
+uncertain flags: annotator 1 1, annotator 2 0, either 1 (of 400 pairs)
+
+Per variable (descriptive):
+variable     pairs   agree    rate   kappa  a1 abs  a2 abs both pres val agree  a1 only  a2 only
+(a1 only = annotator 1 recorded a value, annotator 2 marked absent; a2 only = the reverse)
+creatinine      50      47   0.940   1.000       2       2        48        45        0        0
+bilirubin       50      48   0.960   1.000       4       4        46        44        0        0
+sodium          50      49   0.980   1.000       3       3        47        46        0        0
+inr             50      42   0.840   0.145      42      48         1         1        7        1
+albumin         50      47   0.940   0.851       8       8        41        40        1        1
+ast             50      49   0.980   1.000       4       4        46        45        0        0
+alt             50      47   0.940   1.000       4       4        46        43        0        0
+platelet        50      45   0.900   0.839      30      26        20        19        0        4

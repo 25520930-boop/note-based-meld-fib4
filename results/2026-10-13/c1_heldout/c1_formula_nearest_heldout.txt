@@ -1,0 +1,9 @@
+split=test_heldout N=480 (C1 phu, MO TA post-hoc); ca tuoi >89: 6
+--- qwen3:4b ---
+  FIB4 cong thuc GAN NHAT (diem bao, du tuoi + 3 lab): bo_can_ALT=63, chuan=23, dao_AST_ALT=34, khong_xac_dinh=38 | n=158 | CO sai so nho nhat >25%: 110 | trung vi sai so tuong doi nho nhat=0.535
+  FIB4 e2e tat ca N=216/480 (phu 45.0%)  MAE=7.77  MedAE=4.83  bias=-6.70  tier_giu=12.5%  over/under=8/181  p_sign=9.26e-44
+  FIB4 e2e bo>89 N=215/474 (phu 45.4%)  MAE=7.80  MedAE=4.85  bias=-6.72  tier_giu=12.6%  over/under=8/180  p_sign=1.77e-43
+--- qwen3:14b ---
+  FIB4 cong thuc GAN NHAT (diem bao, du tuoi + 3 lab): bo_can_ALT=29, chuan=41, dao_AST_ALT=27, khong_xac_dinh=1 | n=98 | CO sai so nho nhat >25%: 56 | trung vi sai so tuong doi nho nhat=0.327
+  FIB4 e2e tat ca N=101/480 (phu 21.0%)  MAE=13.57  MedAE=5.75  bias=-8.71  tier_giu=38.6%  over/under=6/56  p_sign=2.97e-11
+  FIB4 e2e bo>89 N=101/474 (phu 21.3%)  MAE=13.57  MedAE=5.75  bias=-8.71  tier_giu=38.6%  over/under=6/56  p_sign=2.97e-11

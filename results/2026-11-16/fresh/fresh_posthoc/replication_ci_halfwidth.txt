@@ -1,0 +1,14 @@
+Nguon: results/2026-11-16/fresh/fresh_posthoc/replication_diff.txt (CI 95% cua hieu; nua do rong = (hi - lo)/2, diem %)
+  dong  5 pooled        nua_CI=3.70
+  dong  8 INR Newcombe  nua_CI=4.50
+  dong 12 qwen3:4b      nua_CI=3.95
+  dong 13 qwen3:8b      nua_CI=4.30
+  dong 14 qwen3:14b     nua_CI=3.75
+  dong 15 gemma3:12b    nua_CI=3.15
+  dong 16 llama3.1:8b   nua_CI=3.55
+  dong 20 qwen3:4b      nua_CI=5.40
+  dong 21 qwen3:8b      nua_CI=5.85
+  dong 22 qwen3:14b     nua_CI=5.80
+  dong 23 gemma3:12b    nua_CI=5.50
+  dong 24 llama3.1:8b   nua_CI=6.15
+Khoang nua_CI (R1, R2 Newcombe, R3 x5, R4 x5): 3.1-6.2

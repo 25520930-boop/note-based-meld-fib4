@@ -1,0 +1,31 @@
+split=test_heldout N=480 (BASELINE INR KHONG ORACLE; KHAM PHA, POST HOC; MELD 3.0 tier <=14/15-24/>=25; ITS)
+--- qwen3:1.7b ---
+  pure         tinh_duoc=109/480  giu_tier_ITS=58/480 (12.1% [9.5, 15.3])  recall_>=25=22/67  over/under=41/10
+  inr_impute1  tinh_duoc=415/480  giu_tier_ITS=303/480 (63.1% [58.7, 67.3])  recall_>=25=26/67  over/under=52/60
+  inr_fixed1   tinh_duoc=415/480  giu_tier_ITS=312/480 (65.0% [60.6, 69.1])  recall_>=25=14/67  over/under=16/87
+  hybrid       tinh_duoc=415/480  giu_tier_ITS=357/480 (74.4% [70.3, 78.1])  recall_>=25=48/67  over/under=41/17
+--- qwen3:4b ---
+  pure         tinh_duoc=53/480  giu_tier_ITS=43/480 (9.0% [6.7, 11.8])  recall_>=25=14/67  over/under=5/5
+  inr_impute1  tinh_duoc=382/480  giu_tier_ITS=306/480 (63.8% [59.4, 67.9])  recall_>=25=19/67  over/under=7/69
+  inr_fixed1   tinh_duoc=382/480  giu_tier_ITS=289/480 (60.2% [55.8, 64.5])  recall_>=25=8/67  over/under=3/90
+  hybrid       tinh_duoc=382/480  giu_tier_ITS=363/480 (75.6% [71.6, 79.3])  recall_>=25=47/67  over/under=12/7
+--- qwen3:8b ---
+  pure         tinh_duoc=67/480  giu_tier_ITS=58/480 (12.1% [9.5, 15.3])  recall_>=25=16/67  over/under=3/6
+  inr_impute1  tinh_duoc=363/480  giu_tier_ITS=302/480 (62.9% [58.5, 67.1])  recall_>=25=24/67  over/under=6/55
+  inr_fixed1   tinh_duoc=363/480  giu_tier_ITS=279/480 (58.1% [53.7, 62.5])  recall_>=25=12/67  over/under=3/81
+  hybrid       tinh_duoc=363/480  giu_tier_ITS=349/480 (72.7% [68.6, 76.5])  recall_>=25=46/67  over/under=9/5
+--- qwen3:14b ---
+  pure         tinh_duoc=48/480  giu_tier_ITS=44/480 (9.2% [6.9, 12.1])  recall_>=25=15/67  over/under=2/2
+  inr_impute1  tinh_duoc=347/480  giu_tier_ITS=285/480 (59.4% [54.9, 63.7])  recall_>=25=19/67  over/under=3/59
+  inr_fixed1   tinh_duoc=347/480  giu_tier_ITS=267/480 (55.6% [51.2, 60.0])  recall_>=25=8/67  over/under=1/79
+  hybrid       tinh_duoc=347/480  giu_tier_ITS=336/480 (70.0% [65.8, 73.9])  recall_>=25=42/67  over/under=7/4
+--- gemma3:12b ---
+  pure         tinh_duoc=28/480  giu_tier_ITS=23/480 (4.8% [3.2, 7.1])  recall_>=25=7/67  over/under=4/1
+  inr_impute1  tinh_duoc=381/480  giu_tier_ITS=301/480 (62.7% [58.3, 66.9])  recall_>=25=13/67  over/under=5/75
+  inr_fixed1   tinh_duoc=381/480  giu_tier_ITS=296/480 (61.7% [57.2, 65.9])  recall_>=25=10/67  over/under=1/84
+  hybrid       tinh_duoc=381/480  giu_tier_ITS=364/480 (75.8% [71.8, 79.4])  recall_>=25=45/67  over/under=11/6
+--- llama3.1:8b ---
+  pure         tinh_duoc=45/480  giu_tier_ITS=34/480 (7.1% [5.1, 9.7])  recall_>=25=15/67  over/under=9/2
+  inr_impute1  tinh_duoc=309/480  giu_tier_ITS=249/480 (51.9% [47.4, 56.3])  recall_>=25=22/67  over/under=9/51
+  inr_fixed1   tinh_duoc=309/480  giu_tier_ITS=239/480 (49.8% [45.3, 54.2])  recall_>=25=13/67  over/under=1/69
+  hybrid       tinh_duoc=309/480  giu_tier_ITS=296/480 (61.7% [57.2, 65.9])  recall_>=25=42/67  over/under=8/5

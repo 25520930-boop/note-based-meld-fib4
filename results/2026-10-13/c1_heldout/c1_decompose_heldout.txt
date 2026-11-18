@@ -1,0 +1,69 @@
+split=test_heldout N=480 (C1 phu, MO TA; tach loi trich xuat / so hoc)
+--- qwen3:4b ---
+  [1] Nhan taxonomy v2 cua lab C1 vs GT (tight, tol chinh)
+    creatinine  Match=393, Temp=16, Fab=18, Faith=4, Stale=49 | Match  81.9% [78.2,85.1] (393/480)
+    bilirubin   Match=349, Temp=34, Extr=2, Fab=18, Omis=1, Faith=26, Stale=50 | Match  72.7% [68.6,76.5] (349/480)
+    sodium      Match=325, Temp=40, Extr=1, Fab=21, Faith=7, Stale=86 | Match  67.7% [63.4,71.7] (325/480)
+    inr         Match=47, Temp=6, Extr=1, Fab=23, Omis=13, Faith=369, Stale=21 | Match   9.8% [7.4,12.8] (47/480)
+    albumin     Match=326, Temp=19, Extr=1, Fab=15, Faith=73, Stale=46 | Match  67.9% [63.6,71.9] (326/480)
+    alt         Match=324, Temp=31, Extr=1, Fab=19, Faith=30, Stale=75 | Match  67.5% [63.2,71.5] (324/480)
+    ast         Match=317, Temp=36, Extr=1, Fab=19, Faith=30, Stale=77 | Match  66.0% [61.7,70.1] (317/480)
+    platelet    Match=123, Temp=16, Extr=2, Fab=31, Omis=6, Faith=248, Stale=54 | Match  25.6% [21.9,29.7] (123/480)
+  [2] Giu tier va nguyen nhan mat tier (so sanh voi oracle; calc = calculator tren lab C1)
+   MELD: ca co oracle=480/480
+    (i)   C1 tu tinh vs oracle        : n=215 giu tier= 56.7% [50.1,63.2] (122/215)
+    (ii)  calc(lab C1) vs oracle      : n=89 giu tier= 73.0% [63.0,81.2] (65/89)
+    (iii) C1 tu tinh vs calc(lab C1)  : n=84 giu tier= 65.5% [54.8,74.8] (55/84)
+    tap ca ba deu co (n=84): giu tier (i)=43, (ii)=62, (iii)=55
+    nguyen nhan (tren ca co oracle, n=480): giu=122, so_hoc=24, trich_xuat=17, ca_hai=0, khong_bao_diem_du_dau_vao=5, khong_bao_diem_thieu_dau_vao=260, bao_diem_thieu_dau_vao=52
+    gom: giu=122 so_hoc=24 trich_xuat=17 ca_hai=0 khong_tinh_duoc=317
+   FIB4: ca co oracle=480/480
+    (i)   C1 tu tinh vs oracle        : n=216 giu tier= 12.5% [8.7,17.6] (27/216)
+    (ii)  calc(lab C1) vs oracle      : n=215 giu tier= 87.0% [81.8,90.8] (187/215)
+    (iii) C1 tu tinh vs calc(lab C1)  : n=158 giu tier= 13.3% [8.9,19.5] (21/158)
+    tap ca ba deu co (n=158): giu tier (i)=17, (ii)=138, (iii)=21
+    nguyen nhan (tren ca co oracle, n=480): giu=27, so_hoc=126, trich_xuat=9, ca_hai=6, khong_bao_diem_du_dau_vao=57, khong_bao_diem_thieu_dau_vao=207, bao_diem_thieu_dau_vao=48
+    gom: giu=27 so_hoc=126 trich_xuat=9 ca_hai=6 khong_tinh_duoc=312
+  [3] C1 e2e vs v5 pure, cung model, cung note. LUU Y: SO SANH HAI QUY TRINH (khac ca prompt), KHONG phai tac dong rieng cua viec tinh toan.
+   MELD: ca chung=480, co oracle=480
+    C1 tu tinh vs oracle   : n=215 giu tier= 56.7% [50.1,63.2] (122/215)
+    v5 pure (calc ngoai) vs oracle: n=53 giu tier= 81.1% [68.6,89.4] (43/53)
+    cap ca ca hai quy trinh deu co diem (n=47): ca hai giu=23, chi C1 giu=2, chi v5 giu=16, ca hai mat=6
+   FIB4: ca chung=480, co oracle=480
+    C1 tu tinh vs oracle   : n=216 giu tier= 12.5% [8.7,17.6] (27/216)
+    v5 pure (calc ngoai) vs oracle: n=202 giu tier= 91.6% [86.9,94.7] (185/202)
+    cap ca ca hai quy trinh deu co diem (n=140): ca hai giu=7, chi C1 giu=2, chi v5 giu=125, ca hai mat=6
+--- qwen3:14b ---
+  [1] Nhan taxonomy v2 cua lab C1 vs GT (tight, tol chinh)
+    creatinine  Match=390, Temp=16, Fab=3, Omis=1, Faith=22, Stale=48 | Match  81.2% [77.5,84.5] (390/480)
+    bilirubin   Match=356, Temp=25, Fab=4, Omis=5, Faith=44, Stale=46 | Match  74.2% [70.1,77.9] (356/480)
+    sodium      Match=334, Temp=30, Fab=6, Omis=1, Faith=22, Stale=87 | Match  69.6% [65.3,73.5] (334/480)
+    inr         Match=44, Temp=4, Extr=1, Fab=7, Omis=16, Faith=382, Stale=26 | Match   9.2% [6.9,12.1] (44/480)
+    albumin     Match=318, Temp=12, Fab=3, Omis=14, Faith=95, Stale=38 | Match  66.2% [61.9,70.3] (318/480)
+    alt         Match=333, Temp=26, Fab=2, Faith=45, Stale=74 | Match  69.4% [65.1,73.3] (333/480)
+    ast         Match=331, Temp=25, Fab=2, Faith=45, Stale=77 | Match  69.0% [64.7,72.9] (331/480)
+    platelet    Match=134, Temp=11, Fab=12, Omis=4, Faith=247, Stale=72 | Match  27.9% [24.1,32.1] (134/480)
+  [2] Giu tier va nguyen nhan mat tier (so sanh voi oracle; calc = calculator tren lab C1)
+   MELD: ca co oracle=480/480
+    (i)   C1 tu tinh vs oracle        : n=127 giu tier= 66.9% [58.4,74.5] (85/127)
+    (ii)  calc(lab C1) vs oracle      : n=66 giu tier= 83.3% [72.6,90.4] (55/66)
+    (iii) C1 tu tinh vs calc(lab C1)  : n=51 giu tier= 74.5% [61.1,84.5] (38/51)
+    tap ca ba deu co (n=51): giu tier (i)=36, (ii)=41, (iii)=38
+    nguyen nhan (tren ca co oracle, n=480): giu=85, so_hoc=9, trich_xuat=6, ca_hai=0, khong_bao_diem_du_dau_vao=15, khong_bao_diem_thieu_dau_vao=338, bao_diem_thieu_dau_vao=27
+    gom: giu=85 so_hoc=9 trich_xuat=6 ca_hai=0 khong_tinh_duoc=380
+   FIB4: ca co oracle=480/480
+    (i)   C1 tu tinh vs oracle        : n=101 giu tier= 38.6% [29.7,48.4] (39/101)
+    (ii)  calc(lab C1) vs oracle      : n=217 giu tier= 91.7% [87.3,94.7] (199/217)
+    (iii) C1 tu tinh vs calc(lab C1)  : n=98 giu tier= 41.8% [32.6,51.7] (41/98)
+    tap ca ba deu co (n=98): giu tier (i)=38, (ii)=89, (iii)=41
+    nguyen nhan (tren ca co oracle, n=480): giu=39, so_hoc=53, trich_xuat=5, ca_hai=2, khong_bao_diem_du_dau_vao=119, khong_bao_diem_thieu_dau_vao=260, bao_diem_thieu_dau_vao=2
+    gom: giu=39 so_hoc=53 trich_xuat=5 ca_hai=2 khong_tinh_duoc=381
+  [3] C1 e2e vs v5 pure, cung model, cung note. LUU Y: SO SANH HAI QUY TRINH (khac ca prompt), KHONG phai tac dong rieng cua viec tinh toan.
+   MELD: ca chung=480, co oracle=480
+    C1 tu tinh vs oracle   : n=127 giu tier= 66.9% [58.4,74.5] (85/127)
+    v5 pure (calc ngoai) vs oracle: n=48 giu tier= 91.7% [80.4,96.7] (44/48)
+    cap ca ca hai quy trinh deu co diem (n=31): ca hai giu=21, chi C1 giu=2, chi v5 giu=7, ca hai mat=1
+   FIB4: ca chung=480, co oracle=480
+    C1 tu tinh vs oracle   : n=101 giu tier= 38.6% [29.7,48.4] (39/101)
+    v5 pure (calc ngoai) vs oracle: n=193 giu tier= 93.3% [88.8,96.0] (180/193)
+    cap ca ca hai quy trinh deu co diem (n=83): ca hai giu=31, chi C1 giu=2, chi v5 giu=47, ca hai mat=3

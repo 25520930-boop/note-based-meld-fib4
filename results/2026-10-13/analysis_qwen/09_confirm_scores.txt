@@ -1,0 +1,3 @@
+Kiem dinh xac nhan muc diem: model=qwen3:14b, dieu kien pure, split=test_heldout, Holm m=2
+  MELD: N=48/480  over/under=2/2  p=1  p_holm=1  => KHONG CO BANG CHUNG LECH
+  FIB4: N=193/480  over/under=9/4  p=0.267  p_holm=0.534  => KHONG CO BANG CHUNG LECH

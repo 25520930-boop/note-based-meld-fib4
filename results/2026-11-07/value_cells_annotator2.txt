@@ -1,0 +1,36 @@
+Layer B round=2: VALUE-CELLS-ONLY analysis (post-hoc, descriptive); notes=50; B=2000, seed=20261017; resample = 50 notes with replacement; CI = percentile 2.5/97.5
+
+(A) human latest value in note == structured reference (|x-GT| <= 0.1), cells with a human value and a reference: n=301
+set                          k/n      %    95% note-bootstrap
+pooled (all variables)  235/301   78.1  [ 68.7,  86.1]
+creatinine               41/48    85.4  [ 74.0,  93.9]
+bilirubin                39/46    84.8  [ 72.3,  93.6]
+sodium                   34/47    72.3  [ 58.7,  84.4]
+inr                       2/2    100.0  [100.0, 100.0]
+albumin                  34/42    81.0  [ 67.5,  92.1]
+alt                      36/46    78.3  [ 65.3,  89.4]
+ast                      36/46    78.3  [ 65.9,  89.1]
+platelet                 13/24    54.2  [ 33.3,  73.7]
+6 variables (post-hoc)  220/275   80.0  [ 70.5,  88.0]
+
+(B) per model on value cells only, all variables: agree_human (prediction equals the human value) vs match_ref (automatic MATCH vs reference); diff = paired difference
+model          cells  agree_human k/n % [CI]          match_ref k/n % [CI]            diff % [CI]           
+qwen3:4b         301   266/301   88.4 [ 81.2,  94.1]   245/301   81.4 [ 72.5,  88.9]     7.0 [ -1.3,  16.5]
+qwen3:8b         301   277/301   92.0 [ 87.0,  96.2]   237/301   78.7 [ 69.8,  86.3]    13.3 [  5.8,  22.5]
+qwen3:14b        301   264/301   87.7 [ 80.1,  93.8]   236/301   78.4 [ 69.2,  86.5]     9.3 [  1.9,  17.9]
+gemma3:12b       301   266/301   88.4 [ 81.2,  94.4]   242/301   80.4 [ 72.1,  87.1]     8.0 [  0.0,  16.8]
+llama3.1:8b      301   254/301   84.4 [ 76.9,  90.9]   238/301   79.1 [ 69.6,  87.0]     5.3 [ -3.4,  14.8]
+-- smallest model, reported separately --
+qwen3:1.7b       301   171/301   56.8 [ 49.1,  64.9]   167/301   55.5 [ 46.5,  64.4]     1.3 [ -7.0,   9.7]
+
+(B) per model on value cells only, 6 variables (creatinine, bilirubin, sodium, albumin, ALT, AST; post-hoc): agree_human (prediction equals the human value) vs match_ref (automatic MATCH vs reference); diff = paired difference
+model          cells  agree_human k/n % [CI]          match_ref k/n % [CI]            diff % [CI]           
+qwen3:4b         275   244/275   88.7 [ 81.4,  94.7]   228/275   82.9 [ 73.7,  90.4]     5.8 [ -2.6,  15.4]
+qwen3:8b         275   255/275   92.7 [ 87.6,  96.8]   220/275   80.0 [ 71.0,  87.6]    12.7 [  5.4,  21.9]
+qwen3:14b        275   243/275   88.4 [ 80.5,  94.7]   220/275   80.0 [ 70.2,  88.3]     8.4 [  0.7,  17.3]
+gemma3:12b       275   245/275   89.1 [ 81.7,  95.2]   227/275   82.5 [ 73.9,  89.4]     6.5 [ -2.4,  16.1]
+llama3.1:8b      275   234/275   85.1 [ 77.3,  91.6]   223/275   81.1 [ 71.2,  88.8]     4.0 [ -5.0,  13.9]
+-- smallest model, reported separately --
+qwen3:1.7b       275   151/275   54.9 [ 46.6,  63.3]   155/275   56.4 [ 47.0,  66.2]    -1.5 [-10.8,   7.4]
+
+Cells: human value present and structured reference present (cells where the annotator marked the value absent are excluded, so jointly absent pairs play no role). A model that returned no value or an error on a cell counts as not agreeing.

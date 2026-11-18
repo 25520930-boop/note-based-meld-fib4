@@ -1,0 +1,79 @@
+split=test_heldout N=480 prefix=v5 (PHAN RA MAT TIER, KHAM PHA post-hoc, MO TA; tight, tol chinh 0.1)
+--- qwen3:1.7b | note co ket qua=480/480 ---
+  MELD pure (CHINH): ca co oracle=480; mat tier=422 (87.9%): khong tinh duoc=371, tinh duoc nhung sai tier=51
+      THU BAC : loi_model=0, faithful=355, omission=16, stale=20, temporal=23, khac=8, khong_nhan_loi=0
+      CO MAT  : loi_model=0, faithful=355, omission=43, stale=111, temporal=212, khac=117  (note co the dem o nhieu nguyen nhan)
+  MELD hybrid (PHU): ca co oracle=480; mat tier=123 (25.6%): khong tinh duoc=65, tinh duoc nhung sai tier=58
+      THU BAC : loi_model=0, faithful=33, omission=32, stale=15, temporal=33, khac=10, khong_nhan_loi=0
+      CO MAT  : loi_model=0, faithful=33, omission=33, stale=37, temporal=54, khac=45  (note co the dem o nhieu nguyen nhan)
+  FIB4 pure (CHINH): ca co oracle=480; mat tier=270 (56.2%): khong tinh duoc=135, tinh duoc nhung sai tier=135
+      THU BAC : loi_model=0, faithful=127, omission=4, stale=45, temporal=16, khac=78, khong_nhan_loi=0
+      CO MAT  : loi_model=0, faithful=127, omission=5, stale=62, temporal=54, khac=165  (note co the dem o nhieu nguyen nhan)
+  FIB4 hybrid (PHU): ca co oracle=480; mat tier=134 (27.9%): khong tinh duoc=30, tinh duoc nhung sai tier=104
+      THU BAC : loi_model=0, faithful=20, omission=4, stale=12, temporal=18, khac=80, khong_nhan_loi=0
+      CO MAT  : loi_model=0, faithful=20, omission=4, stale=13, temporal=20, khac=88  (note co the dem o nhieu nguyen nhan)
+--- qwen3:4b | note co ket qua=480/480 ---
+  MELD pure (CHINH): ca co oracle=480; mat tier=437 (91.0%): khong tinh duoc=427, tinh duoc nhung sai tier=10
+      THU BAC : loi_model=0, faithful=407, omission=20, stale=6, temporal=0, khac=4, khong_nhan_loi=0
+      CO MAT  : loi_model=0, faithful=407, omission=25, stale=106, temporal=60, khac=12  (note co the dem o nhieu nguyen nhan)
+  MELD hybrid (PHU): ca co oracle=480; mat tier=117 (24.4%): khong tinh duoc=98, tinh duoc nhung sai tier=19
+      THU BAC : loi_model=0, faithful=97, omission=1, stale=13, temporal=4, khac=2, khong_nhan_loi=0
+      CO MAT  : loi_model=0, faithful=97, omission=1, stale=53, temporal=16, khac=8  (note co the dem o nhieu nguyen nhan)
+  FIB4 pure (CHINH): ca co oracle=480; mat tier=295 (61.5%): khong tinh duoc=278, tinh duoc nhung sai tier=17
+      THU BAC : loi_model=0, faithful=275, omission=3, stale=12, temporal=1, khac=4, khong_nhan_loi=0
+      CO MAT  : loi_model=0, faithful=275, omission=3, stale=57, temporal=19, khac=6  (note co the dem o nhieu nguyen nhan)
+  FIB4 hybrid (PHU): ca co oracle=480; mat tier=62 (12.9%): khong tinh duoc=44, tinh duoc nhung sai tier=18
+      THU BAC : loi_model=0, faithful=44, omission=0, stale=17, temporal=1, khac=0, khong_nhan_loi=0
+      CO MAT  : loi_model=0, faithful=44, omission=0, stale=17, temporal=2, khac=0  (note co the dem o nhieu nguyen nhan)
+--- qwen3:8b | note co ket qua=480/480 ---
+  MELD pure (CHINH): ca co oracle=480; mat tier=422 (87.9%): khong tinh duoc=413, tinh duoc nhung sai tier=9
+      THU BAC : loi_model=0, faithful=397, omission=16, stale=6, temporal=2, khac=1, khong_nhan_loi=0
+      CO MAT  : loi_model=0, faithful=397, omission=40, stale=104, temporal=48, khac=10  (note co the dem o nhieu nguyen nhan)
+  MELD hybrid (PHU): ca co oracle=480; mat tier=131 (27.3%): khong tinh duoc=117, tinh duoc nhung sai tier=14
+      THU BAC : loi_model=0, faithful=102, omission=15, stale=10, temporal=4, khac=0, khong_nhan_loi=0
+      CO MAT  : loi_model=0, faithful=102, omission=24, stale=56, temporal=15, khac=7  (note co the dem o nhieu nguyen nhan)
+  FIB4 pure (CHINH): ca co oracle=480; mat tier=280 (58.3%): khong tinh duoc=248, tinh duoc nhung sai tier=32
+      THU BAC : loi_model=0, faithful=224, omission=23, stale=16, temporal=1, khac=16, khong_nhan_loi=0
+      CO MAT  : loi_model=0, faithful=224, omission=40, stale=60, temporal=8, khac=36  (note co the dem o nhieu nguyen nhan)
+  FIB4 hybrid (PHU): ca co oracle=480; mat tier=119 (24.8%): khong tinh duoc=109, tinh duoc nhung sai tier=10
+      THU BAC : loi_model=0, faithful=71, omission=38, stale=8, temporal=1, khac=1, khong_nhan_loi=0
+      CO MAT  : loi_model=0, faithful=71, omission=38, stale=22, temporal=2, khac=1  (note co the dem o nhieu nguyen nhan)
+--- qwen3:14b | note co ket qua=480/480 ---
+  MELD pure (CHINH): ca co oracle=480; mat tier=436 (90.8%): khong tinh duoc=432, tinh duoc nhung sai tier=4
+      THU BAC : loi_model=0, faithful=410, omission=22, stale=4, temporal=0, khac=0, khong_nhan_loi=0
+      CO MAT  : loi_model=0, faithful=410, omission=51, stale=94, temporal=44, khac=4  (note co the dem o nhieu nguyen nhan)
+  MELD hybrid (PHU): ca co oracle=480; mat tier=144 (30.0%): khong tinh duoc=133, tinh duoc nhung sai tier=11
+      THU BAC : loi_model=0, faithful=113, omission=20, stale=9, temporal=2, khac=0, khong_nhan_loi=0
+      CO MAT  : loi_model=0, faithful=113, omission=29, stale=50, temporal=10, khac=3  (note co the dem o nhieu nguyen nhan)
+  FIB4 pure (CHINH): ca co oracle=480; mat tier=300 (62.5%): khong tinh duoc=287, tinh duoc nhung sai tier=13
+      THU BAC : loi_model=0, faithful=283, omission=4, stale=12, temporal=1, khac=0, khong_nhan_loi=0
+      CO MAT  : loi_model=0, faithful=283, omission=6, stale=58, temporal=19, khac=3  (note co the dem o nhieu nguyen nhan)
+  FIB4 hybrid (PHU): ca co oracle=480; mat tier=66 (13.8%): khong tinh duoc=51, tinh duoc nhung sai tier=15
+      THU BAC : loi_model=0, faithful=50, omission=1, stale=14, temporal=1, khac=0, khong_nhan_loi=0
+      CO MAT  : loi_model=0, faithful=50, omission=1, stale=14, temporal=1, khac=0  (note co the dem o nhieu nguyen nhan)
+--- gemma3:12b | note co ket qua=480/480 ---
+  MELD pure (CHINH): ca co oracle=480; mat tier=457 (95.2%): khong tinh duoc=452, tinh duoc nhung sai tier=5
+      THU BAC : loi_model=0, faithful=416, omission=36, stale=2, temporal=3, khac=0, khong_nhan_loi=0
+      CO MAT  : loi_model=0, faithful=416, omission=40, stale=112, temporal=61, khac=9  (note co the dem o nhieu nguyen nhan)
+  MELD hybrid (PHU): ca co oracle=480; mat tier=116 (24.2%): khong tinh duoc=99, tinh duoc nhung sai tier=17
+      THU BAC : loi_model=0, faithful=98, omission=1, stale=11, temporal=6, khac=0, khong_nhan_loi=0
+      CO MAT  : loi_model=0, faithful=98, omission=2, stale=56, temporal=12, khac=6  (note co the dem o nhieu nguyen nhan)
+  FIB4 pure (CHINH): ca co oracle=480; mat tier=297 (61.9%): khong tinh duoc=284, tinh duoc nhung sai tier=13
+      THU BAC : loi_model=0, faithful=280, omission=4, stale=12, temporal=1, khac=0, khong_nhan_loi=0
+      CO MAT  : loi_model=0, faithful=280, omission=6, stale=59, temporal=25, khac=4  (note co the dem o nhieu nguyen nhan)
+  FIB4 hybrid (PHU): ca co oracle=480; mat tier=69 (14.4%): khong tinh duoc=49, tinh duoc nhung sai tier=20
+      THU BAC : loi_model=0, faithful=45, omission=4, stale=16, temporal=3, khac=1, khong_nhan_loi=0
+      CO MAT  : loi_model=0, faithful=45, omission=4, stale=16, temporal=4, khac=2  (note co the dem o nhieu nguyen nhan)
+--- llama3.1:8b | note co ket qua=480/480 ---
+  MELD pure (CHINH): ca co oracle=480; mat tier=446 (92.9%): khong tinh duoc=435, tinh duoc nhung sai tier=11
+      THU BAC : loi_model=0, faithful=407, omission=28, stale=5, temporal=3, khac=3, khong_nhan_loi=0
+      CO MAT  : loi_model=0, faithful=407, omission=94, stale=106, temporal=76, khac=11  (note co the dem o nhieu nguyen nhan)
+  MELD hybrid (PHU): ca co oracle=480; mat tier=184 (38.3%): khong tinh duoc=171, tinh duoc nhung sai tier=13
+      THU BAC : loi_model=0, faithful=114, omission=57, stale=6, temporal=7, khac=0, khong_nhan_loi=0
+      CO MAT  : loi_model=0, faithful=114, omission=72, stale=63, temporal=35, khac=3  (note co the dem o nhieu nguyen nhan)
+  FIB4 pure (CHINH): ca co oracle=480; mat tier=299 (62.3%): khong tinh duoc=280, tinh duoc nhung sai tier=19
+      THU BAC : loi_model=0, faithful=271, omission=9, stale=17, temporal=1, khac=1, khong_nhan_loi=0
+      CO MAT  : loi_model=0, faithful=271, omission=13, stale=63, temporal=33, khac=3  (note co the dem o nhieu nguyen nhan)
+  FIB4 hybrid (PHU): ca co oracle=480; mat tier=83 (17.3%): khong tinh duoc=59, tinh duoc nhung sai tier=24
+      THU BAC : loi_model=0, faithful=52, omission=7, stale=17, temporal=7, khac=0, khong_nhan_loi=0
+      CO MAT  : loi_model=0, faithful=52, omission=7, stale=18, temporal=10, khac=0  (note co the dem o nhieu nguyen nhan)

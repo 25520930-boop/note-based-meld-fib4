@@ -1,0 +1,21 @@
+A: v5_qwen3_4b_dev_tuning_ctx16384_run1.csv | dong=20 note=20
+B: v5_qwen3_4b_dev_tuning_ctx16384.csv | dong=20 note=20
+giao note_id: N=20 | chi o A=0 | chi o B=0 (khong so sanh)
+dong loi tren giao: A=0 B=0
+o giong/khac theo bien (tren N=20 note, NaN==NaN, |a-b|<=1e-9):
+  creatinine_pred    giong=   20 khac=    0
+  bilirubin_pred     giong=   20 khac=    0
+  sodium_pred        giong=   20 khac=    0
+  inr_pred           giong=   20 khac=    0
+  albumin_pred       giong=   20 khac=    0
+  ast_pred           giong=   20 khac=    0
+  alt_pred           giong=   20 khac=    0
+  platelet_pred      giong=   20 khac=    0
+note co it nhat 1 o khac: 0
+metadata tren giao (gia tri phan biet):
+  digest          A=['359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7'] B=['359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7'] -> giong
+  ollama_version  A=['0.40.2'] B=['0.40.2'] -> giong
+  prompt_version  A=['v5.0'] B=['v5.0'] -> giong
+  num_ctx         A=['16384'] B=['16384'] -> giong
+  seed            A=['42'] B=['42'] -> giong
+IDENTICAL

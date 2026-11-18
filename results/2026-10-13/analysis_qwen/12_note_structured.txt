@@ -1,0 +1,147 @@
+split=test_heldout N=480 tol=0.1 (taxonomy v2 locked; modes tight & legacy)
+
+(1) ground_type distribution, mode=tight
+       var    N  GROUNDED  STALE  MENTION_NO_VALUE  ABSENT  NO_GT  GT_rows  GROUNDED%  CI95_low%  CI95_high%
+creatinine  480       404     50                 4      22      0      480       84.2       80.6        87.2
+ bilirubin  480       385     62                11      22      0      480       80.2       76.4        83.5
+    sodium  480       364     96                 4      16      0      480       75.8       71.8        79.4
+       inr  480        61     49                27     343      0      480       12.7       10.0        16.0
+   albumin  480       341     50                11      78      0      480       71.0       66.8        74.9
+       alt  480       354     79                 2      45      0      480       73.8       69.6        77.5
+       ast  480       351     82                 2      45      0      480       73.1       69.0        76.9
+  platelet  480       145    306                 6      23      0      480       30.2       26.3        34.5
+       ALL 3840      2405    774                67     594      0     3840       62.6       61.1        64.1
+
+(1) ground_type distribution, mode=legacy
+       var    N  GROUNDED  STALE  MENTION_NO_VALUE  ABSENT  NO_GT  GT_rows  GROUNDED%  CI95_low%  CI95_high%
+creatinine  480       413     44                 1      22      0      480       86.0       82.7        88.9
+ bilirubin  480       396     56                 6      22      0      480       82.5       78.8        85.6
+    sodium  480       367     96                 1      16      0      480       76.5       72.5        80.0
+       inr  480        72     52                13     343      0      480       15.0       12.1        18.5
+   albumin  480       353     44                 5      78      0      480       73.5       69.4        77.3
+       alt  480       367     68                 0      45      0      480       76.5       72.5        80.0
+       ast  480       363     72                 0      45      0      480       75.6       71.6        79.3
+  platelet  480       154    303                 0      23      0      480       32.1       28.1        36.4
+       ALL 3840      2485    735                26     594      0     3840       64.7       63.2        66.2
+
+(2) GAP: max gap=24.000 -> unit=hours, converted to hours (x1)
+
+(2a) GROUNDED by gap bin, mode=tight (denominator = rows with GT)
+       var     bin  N_GT  GROUNDED  GROUNDED%  CI95_low%  CI95_high%
+creatinine    0-6h    55        37       67.3       54.1        78.2
+creatinine   6-12h   274       238       86.9       82.3        90.4
+creatinine  12-24h   151       129       85.4       78.9        90.2
+creatinine  24-48h     0         0        NaN        NaN         NaN
+creatinine    >48h     0         0        NaN        NaN         NaN
+creatinine missing     0         0        NaN        NaN         NaN
+ bilirubin    0-6h    38        24       63.2       47.3        76.6
+ bilirubin   6-12h   269       218       81.0       75.9        85.3
+ bilirubin  12-24h   173       143       82.7       76.3        87.6
+ bilirubin  24-48h     0         0        NaN        NaN         NaN
+ bilirubin    >48h     0         0        NaN        NaN         NaN
+ bilirubin missing     0         0        NaN        NaN         NaN
+    sodium    0-6h    55        34       61.8       48.6        73.5
+    sodium   6-12h   277       208       75.1       69.7        79.8
+    sodium  12-24h   148       122       82.4       75.5        87.7
+    sodium  24-48h     0         0        NaN        NaN         NaN
+    sodium    >48h     0         0        NaN        NaN         NaN
+    sodium missing     0         0        NaN        NaN         NaN
+       inr    0-6h    42         2        4.8        1.3        15.8
+       inr   6-12h   272        46       16.9       12.9        21.8
+       inr  12-24h   166        13        7.8        4.6        12.9
+       inr  24-48h     0         0        NaN        NaN         NaN
+       inr    >48h     0         0        NaN        NaN         NaN
+       inr missing     0         0        NaN        NaN         NaN
+   albumin    0-6h    33        22       66.7       49.6        80.2
+   albumin   6-12h   260       182       70.0       64.2        75.2
+   albumin  12-24h   187       137       73.3       66.5        79.1
+   albumin  24-48h     0         0        NaN        NaN         NaN
+   albumin    >48h     0         0        NaN        NaN         NaN
+   albumin missing     0         0        NaN        NaN         NaN
+       alt    0-6h    38        22       57.9       42.2        72.1
+       alt   6-12h   269       196       72.9       67.3        77.8
+       alt  12-24h   173       136       78.6       71.9        84.1
+       alt  24-48h     0         0        NaN        NaN         NaN
+       alt    >48h     0         0        NaN        NaN         NaN
+       alt missing     0         0        NaN        NaN         NaN
+       ast    0-6h    38        22       57.9       42.2        72.1
+       ast   6-12h   268       192       71.6       66.0        76.7
+       ast  12-24h   174       137       78.7       72.1        84.2
+       ast  24-48h     0         0        NaN        NaN         NaN
+       ast    >48h     0         0        NaN        NaN         NaN
+       ast missing     0         0        NaN        NaN         NaN
+  platelet    0-6h    53        15       28.3       18.0        41.6
+  platelet   6-12h   278        84       30.2       25.1        35.9
+  platelet  12-24h   149        46       30.9       24.0        38.7
+  platelet  24-48h     0         0        NaN        NaN         NaN
+  platelet    >48h     0         0        NaN        NaN         NaN
+  platelet missing     0         0        NaN        NaN         NaN
+
+(2a) GROUNDED by gap bin, mode=legacy (denominator = rows with GT)
+       var     bin  N_GT  GROUNDED  GROUNDED%  CI95_low%  CI95_high%
+creatinine    0-6h    55        38       69.1       56.0        79.7
+creatinine   6-12h   274       244       89.1       84.8        92.2
+creatinine  12-24h   151       131       86.8       80.4        91.3
+creatinine  24-48h     0         0        NaN        NaN         NaN
+creatinine    >48h     0         0        NaN        NaN         NaN
+creatinine missing     0         0        NaN        NaN         NaN
+ bilirubin    0-6h    38        25       65.8       49.9        78.8
+ bilirubin   6-12h   269       224       83.3       78.3        87.3
+ bilirubin  12-24h   173       147       85.0       78.9        89.5
+ bilirubin  24-48h     0         0        NaN        NaN         NaN
+ bilirubin    >48h     0         0        NaN        NaN         NaN
+ bilirubin missing     0         0        NaN        NaN         NaN
+    sodium    0-6h    55        35       63.6       50.4        75.1
+    sodium   6-12h   277       209       75.5       70.1        80.1
+    sodium  12-24h   148       123       83.1       76.3        88.3
+    sodium  24-48h     0         0        NaN        NaN         NaN
+    sodium    >48h     0         0        NaN        NaN         NaN
+    sodium missing     0         0        NaN        NaN         NaN
+       inr    0-6h    42         3        7.1        2.5        19.0
+       inr   6-12h   272        52       19.1       14.9        24.2
+       inr  12-24h   166        17       10.2        6.5        15.8
+       inr  24-48h     0         0        NaN        NaN         NaN
+       inr    >48h     0         0        NaN        NaN         NaN
+       inr missing     0         0        NaN        NaN         NaN
+   albumin    0-6h    33        23       69.7       52.7        82.6
+   albumin   6-12h   260       188       72.3       66.6        77.4
+   albumin  12-24h   187       142       75.9       69.3        81.5
+   albumin  24-48h     0         0        NaN        NaN         NaN
+   albumin    >48h     0         0        NaN        NaN         NaN
+   albumin missing     0         0        NaN        NaN         NaN
+       alt    0-6h    38        23       60.5       44.7        74.4
+       alt   6-12h   269       203       75.5       70.0        80.2
+       alt  12-24h   173       141       81.5       75.1        86.6
+       alt  24-48h     0         0        NaN        NaN         NaN
+       alt    >48h     0         0        NaN        NaN         NaN
+       alt missing     0         0        NaN        NaN         NaN
+       ast    0-6h    38        24       63.2       47.3        76.6
+       ast   6-12h   268       200       74.6       69.1        79.5
+       ast  12-24h   174       139       79.9       73.3        85.2
+       ast  24-48h     0         0        NaN        NaN         NaN
+       ast    >48h     0         0        NaN        NaN         NaN
+       ast missing     0         0        NaN        NaN         NaN
+  platelet    0-6h    53        16       30.2       19.5        43.5
+  platelet   6-12h   278        88       31.7       26.5        37.3
+  platelet  12-24h   149        50       33.6       26.5        41.5
+  platelet  24-48h     0         0        NaN        NaN         NaN
+  platelet    >48h     0         0        NaN        NaN         NaN
+  platelet missing     0         0        NaN        NaN         NaN
+
+(2b) Logistic regression grounded ~ gap (OR per 24h)
+  tight   creatinine N=480 OR/24h=6.373 [1.401, 28.999] p=0.0166
+  tight   bilirubin  N=480 OR/24h=3.986 [1.037, 15.316] p=0.0441
+  tight   sodium     N=480 OR/24h=6.581 [1.770, 24.466] p=0.00491
+  tight   inr        N=480 OR/24h=0.742 [0.153, 3.596] p=0.711
+  tight   albumin    N=480 OR/24h=1.263 [0.429, 3.717] p=0.671
+  tight   alt        N=480 OR/24h=3.658 [1.090, 12.273] p=0.0357
+  tight   ast        N=480 OR/24h=3.295 [0.999, 10.869] p=0.0502
+  tight   platelet   N=480 OR/24h=1.715 [0.546, 5.389] p=0.356
+  legacy  creatinine N=480 OR/24h=6.149 [1.252, 30.212] p=0.0253
+  legacy  bilirubin  N=480 OR/24h=3.708 [0.907, 15.159] p=0.0681
+  legacy  sodium     N=480 OR/24h=6.438 [1.714, 24.183] p=0.00581
+  legacy  inr        N=480 OR/24h=0.628 [0.143, 2.758] p=0.538
+  legacy  albumin    N=480 OR/24h=1.225 [0.404, 3.714] p=0.72
+  legacy  alt        N=480 OR/24h=3.958 [1.121, 13.969] p=0.0325
+  legacy  ast        N=480 OR/24h=2.715 [0.798, 9.235] p=0.11
+  legacy  platelet   N=480 OR/24h=1.857 [0.601, 5.733] p=0.282

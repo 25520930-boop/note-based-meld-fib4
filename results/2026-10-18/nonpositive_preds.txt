@@ -1,0 +1,67 @@
+file        model            notes  bien           n   <0  ==0
+c1          qwen3_14b          480  creatinine   457    0    0
+c1          qwen3_14b          480  bilirubin    431    0    0
+c1          qwen3_14b          480  sodium       457    0    0
+c1          qwen3_14b          480  inr           82    0    0
+c1          qwen3_14b          480  albumin      371    0    0
+c1          qwen3_14b          480  ast          435    0    0
+c1          qwen3_14b          480  alt          435    0    0
+c1          qwen3_14b          480  platelet     229    0    0
+c1          qwen3_4b           480  creatinine   476    0    0
+c1          qwen3_4b           480  bilirubin    453    0    2  <--
+c1          qwen3_4b           480  sodium       473    0    0
+c1          qwen3_4b           480  inr           98    0    0
+c1          qwen3_4b           480  albumin      407    0    0
+c1          qwen3_4b           480  ast          450    0    0
+c1          qwen3_4b           480  alt          450    0    0
+c1          qwen3_4b           480  platelet     226    0    0
+v5          gemma3_12b         480  creatinine   463    0    0
+v5          gemma3_12b         480  bilirubin    437    0    0
+v5          gemma3_12b         480  sodium       460    0    0
+v5          gemma3_12b         480  inr           37    0    0
+v5          gemma3_12b         480  albumin      390    0    0
+v5          gemma3_12b         480  ast          435    0    0
+v5          gemma3_12b         480  alt          431    0    0
+v5          gemma3_12b         480  platelet     212    0    0
+v5          llama3.1_8b        480  creatinine   450    0    0
+v5          llama3.1_8b        480  bilirubin    355    0    0
+v5          llama3.1_8b        480  sodium       447    0    0
+v5          llama3.1_8b        480  inr           63    0    0
+v5          llama3.1_8b        480  albumin      384    0    0
+v5          llama3.1_8b        480  ast          421    0    0
+v5          llama3.1_8b        480  alt          424    0    0
+v5          llama3.1_8b        480  platelet     220    0    0
+v5          qwen3_1.7b         480  creatinine   480    0    0
+v5          qwen3_1.7b         480  bilirubin    415    0    0
+v5          qwen3_1.7b         480  sodium       480    0    0
+v5          qwen3_1.7b         480  inr          116    0    0
+v5          qwen3_1.7b         480  albumin      474    0    0
+v5          qwen3_1.7b         480  ast          457    0    0
+v5          qwen3_1.7b         480  alt          458    0    6  <--
+v5          qwen3_1.7b         480  platelet     364    0    0
+v5          qwen3_14b          480  creatinine   447    0    0
+v5          qwen3_14b          480  bilirubin    418    0    0
+v5          qwen3_14b          480  sodium       448    0    0
+v5          qwen3_14b          480  inr           64    0    0
+v5          qwen3_14b          480  albumin      366    0    0
+v5          qwen3_14b          480  ast          429    0    0
+v5          qwen3_14b          480  alt          429    0    0
+v5          qwen3_14b          480  platelet     207    0    0
+v5          qwen3_4b           480  creatinine   462    0    0
+v5          qwen3_4b           480  bilirubin    440    0    2  <--
+v5          qwen3_4b           480  sodium       459    0    0
+v5          qwen3_4b           480  inr           61    0    0
+v5          qwen3_4b           480  albumin      392    0    0
+v5          qwen3_4b           480  ast          436    0    0
+v5          qwen3_4b           480  alt          437    0    0
+v5          qwen3_4b           480  platelet     215    0    0
+v5          qwen3_8b           480  creatinine   461    0    0
+v5          qwen3_8b           480  bilirubin    407    0    0
+v5          qwen3_8b           480  sodium       459    0    0
+v5          qwen3_8b           480  inr           78    0    0
+v5          qwen3_8b           480  albumin      391    0    0
+v5          qwen3_8b           480  ast          371    0    0
+v5          qwen3_8b           480  alt          405    0    0
+v5          qwen3_8b           480  platelet     283    0    1  <--
+TONG: gia tri khac null=23368; < 0 = 0; == 0 = 11
+KET LUAN: CO du doan <= 0 (dong danh dau <--); bao agent so dem de danh gia anh huong len MELD/FIB-4

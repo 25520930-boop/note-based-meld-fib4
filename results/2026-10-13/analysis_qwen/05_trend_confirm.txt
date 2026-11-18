@@ -1,0 +1,41 @@
+split=test_heldout models=['1.7b', '4b', '8b', '14b'] bien=7 dong=15360 (GEE logistic, cum note_id; OR moi lan gap doi kich thuoc; MIN_EVENTS=10)
+
+H1 Match | GROUNDED [chinh]
+  creatinine n=1616 su_kien={'1.7b': 307, '4b': 388, '8b': 392, '14b': 385}  OR=2.35 [1.80, 3.08]  p=3.72e-10  p_holm=1.12e-09
+  bilirubin  n=1540 su_kien={'1.7b': 204, '4b': 351, '8b': 337, '14b': 348}  OR=2.19 [1.86, 2.58]  p=4.1e-21  p_holm=2.46e-20
+  sodium     n=1456 su_kien={'1.7b': 248, '4b': 325, '8b': 336, '14b': 329}  OR=1.81 [1.53, 2.15]  p=4.89e-12  p_holm=1.96e-11
+  inr        n=244 su_kien={'1.7b': 36, '4b': 34, '8b': 40, '14b': 34}  OR=1.01 [0.84, 1.20]  p=0.955  p_holm=0.955
+  albumin    n=1364 su_kien={'1.7b': 246, '4b': 323, '8b': 326, '14b': 316}  OR=2.04 [1.62, 2.57]  p=1.7e-09  p_holm=3.39e-09
+  alt        n=1416 su_kien={'1.7b': 174, '4b': 328, '8b': 316, '14b': 329}  OR=2.70 [2.19, 3.33]  p=1.09e-20  p_holm=5.43e-20
+  ast        n=1404 su_kien={'1.7b': 112, '4b': 325, '8b': 294, '14b': 326}  OR=3.20 [2.62, 3.91]  p=6.18e-30  p_holm=4.33e-29
+  (Holm m=7; khong uoc luong duoc: 0)
+
+H1' Match | moi dong co GT [phu]
+  creatinine n=1920 su_kien={'1.7b': 311, '4b': 393, '8b': 397, '14b': 388}  OR=1.35 [1.25, 1.46]  p=9.02e-14  p_holm=2.71e-13
+  bilirubin  n=1920 su_kien={'1.7b': 204, '4b': 352, '8b': 337, '14b': 349}  OR=1.51 [1.40, 1.62]  p=1.12e-26  p_holm=5.61e-26
+  sodium     n=1920 su_kien={'1.7b': 250, '4b': 326, '8b': 337, '14b': 332}  OR=1.28 [1.20, 1.36]  p=5.39e-15  p_holm=2.16e-14
+  inr        n=1920 su_kien={'1.7b': 38, '4b': 35, '8b': 44, '14b': 37}  OR=1.02 [0.94, 1.11]  p=0.668  p_holm=0.668
+  albumin    n=1920 su_kien={'1.7b': 259, '4b': 325, '8b': 328, '14b': 317}  OR=1.19 [1.12, 1.26]  p=2.6e-08  p_holm=5.2e-08
+  alt        n=1920 su_kien={'1.7b': 175, '4b': 330, '8b': 320, '14b': 333}  OR=1.54 [1.44, 1.65]  p=9.67e-33  p_holm=5.8e-32
+  ast        n=1920 su_kien={'1.7b': 113, '4b': 327, '8b': 297, '14b': 330}  OR=1.78 [1.65, 1.92]  p=3.92e-49  p_holm=2.74e-48
+  (Holm m=7; khong uoc luong duoc: 0)
+
+H2a Temporal | Match hoac Temporal (T/(M+T))
+  creatinine n=1625 su_kien={'1.7b': 94, '4b': 16, '8b': 12, '14b': 14}  OR=0.39 [0.28, 0.53]  p=2.03e-09  p_holm=4.06e-09  => GIAM
+  bilirubin  n=1465 su_kien={'1.7b': 142, '4b': 32, '8b': 25, '14b': 24}  OR=0.39 [0.31, 0.48]  p=2.32e-17  p_holm=1.62e-16  => GIAM
+  sodium     n=1460 su_kien={'1.7b': 116, '4b': 39, '8b': 28, '14b': 32}  OR=0.54 [0.45, 0.64]  p=1.22e-12  p_holm=7.29e-12  => GIAM
+  inr        n=171 su_kien={'1.7b': 8, '4b': 2, '8b': 4, '14b': 3}  OR=0.73 [0.51, 1.05]  p=0.0879  p_holm=0.0879  => KHONG DU CHINH XAC
+  albumin    n=1360 su_kien={'1.7b': 90, '4b': 18, '8b': 13, '14b': 10}  OR=0.37 [0.27, 0.51]  p=7.3e-10  p_holm=2.19e-09  => GIAM
+  alt        n=1322 su_kien={'1.7b': 97, '4b': 26, '8b': 17, '14b': 24}  OR=0.44 [0.35, 0.56]  p=1.69e-11  p_holm=6.77e-11  => GIAM
+  ast        n=1238 su_kien={'1.7b': 104, '4b': 26, '8b': 17, '14b': 24}  OR=0.35 [0.27, 0.47]  p=1.3e-12  p_holm=7.29e-12  => GIAM
+  (Holm m=7; khong uoc luong duoc: 0)
+
+H2b Temporal | GROUNDED (T/grounded)
+  creatinine n=1616 su_kien={'1.7b': 94, '4b': 16, '8b': 12, '14b': 14}  OR=0.39 [0.29, 0.53]  p=1.74e-09  p_holm=3.48e-09
+  bilirubin  n=1540 su_kien={'1.7b': 142, '4b': 32, '8b': 25, '14b': 24}  OR=0.41 [0.34, 0.51]  p=1.07e-17  p_holm=7.48e-17
+  sodium     n=1456 su_kien={'1.7b': 116, '4b': 39, '8b': 28, '14b': 32}  OR=0.54 [0.45, 0.64]  p=9.65e-13  p_holm=5.79e-12
+  inr        n=244 su_kien={'1.7b': 8, '4b': 2, '8b': 4, '14b': 3}  OR=0.70 [0.49, 1.02]  p=0.0633  p_holm=0.0633
+  albumin    n=1364 su_kien={'1.7b': 90, '4b': 18, '8b': 13, '14b': 10}  OR=0.37 [0.27, 0.50]  p=7.29e-11  p_holm=2.27e-10
+  alt        n=1416 su_kien={'1.7b': 97, '4b': 26, '8b': 17, '14b': 24}  OR=0.49 [0.40, 0.61]  p=4.54e-11  p_holm=2.27e-10
+  ast        n=1404 su_kien={'1.7b': 104, '4b': 26, '8b': 17, '14b': 24}  OR=0.47 [0.38, 0.59]  p=5.59e-11  p_holm=2.27e-10
+  (Holm m=7; khong uoc luong duoc: 0)

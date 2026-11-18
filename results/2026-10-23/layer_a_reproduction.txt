@@ -1,0 +1,170 @@
+note: cohort 500 | split 500 | anchors 500 | rebuild 500; rebuild ngoai cohort: 0; cohort khong co trong rebuild: 0
+
+[1] Khop moc (N = 500 note co trong split va anchors; split khong co dong anchors: 0)
+  subject_id khop: 500/500 | hadm_id khop: 500/500
+  note_anchor_time khong parse duoc: 0
+  charttime : trung chinh xac 5/500 | cung ngay 500/500 | khong parse duoc: 0
+  storetime : trung chinh xac 2/500 | cung ngay 214/500 | khong parse duoc: 0
+  dischtime : trung chinh xac 500/500 | cung ngay 500/500 | khong parse duoc: 0
+
+[2] Khop gia tri (N = 4000 cap note x bien moi to hop; khop = trung (|a-b|<=1e-6) + ca hai thieu)
+  anchor     cua_so bien          khop ca_thieu rb_thieu gt_thieu   lech   %khop
+  charttime  6h     creatinine      61        0      385        0     54   12.2%
+  charttime  6h     bilirubin       66        0      415        0     19   13.2%
+  charttime  6h     sodium          54        0      385        0     61   10.8%
+  charttime  6h     inr             74        0      405        0     21   14.8%
+  charttime  6h     albumin         71        0      419        0     10   14.2%
+  charttime  6h     alt             67        0      414        0     19   13.4%
+  charttime  6h     ast             66        0      414        0     20   13.2%
+  charttime  6h     platelet        47        0      387        0     66    9.4%
+  charttime  6h     TONG           506        0     3224        0    270   12.7%
+  charttime  12h    creatinine      75        0      346        0     79   15.0%
+  charttime  12h    bilirubin       75        0      393        0     32   15.0%
+  charttime  12h    sodium          68        0      344        0     88   13.6%
+  charttime  12h    inr             85        0      378        0     37   17.0%
+  charttime  12h    albumin         83        0      399        0     18   16.6%
+  charttime  12h    alt             73        0      392        0     35   14.6%
+  charttime  12h    ast             75        0      392        0     33   15.0%
+  charttime  12h    platelet        52        0      353        0     95   10.4%
+  charttime  12h    TONG           586        0     2997        0    417   14.6%
+  charttime  24h    creatinine     172        0       91        0    237   34.4%
+  charttime  24h    bilirubin      129        0      143        0    228   25.8%
+  charttime  24h    sodium         114        0       91        0    295   22.8%
+  charttime  24h    inr            179        0      136        0    185   35.8%
+  charttime  24h    albumin        121        0      218        0    161   24.2%
+  charttime  24h    alt            111        0      141        0    248   22.2%
+  charttime  24h    ast             99        0      141        0    260   19.8%
+  charttime  24h    platelet        62        0       91        0    347   12.4%
+  charttime  24h    TONG           987        0     1052        0   1961   24.7%
+  charttime  48h    creatinine     175        0       83        0    242   35.0%
+  charttime  48h    bilirubin      130        0      128        0    242   26.0%
+  charttime  48h    sodium         114        0       83        0    303   22.8%
+  charttime  48h    inr            186        0      125        0    189   37.2%
+  charttime  48h    albumin        125        0      185        0    190   25.0%
+  charttime  48h    alt            112        0      126        0    262   22.4%
+  charttime  48h    ast             99        0      125        0    276   19.8%
+  charttime  48h    platelet        62        0       85        0    353   12.4%
+  charttime  48h    TONG          1003        0      940        0   2057   25.1%
+  charttime  any    creatinine     175        0       83        0    242   35.0%
+  charttime  any    bilirubin      131        0      118        0    251   26.2%
+  charttime  any    sodium         114        0       83        0    303   22.8%
+  charttime  any    inr            188        0      107        0    205   37.6%
+  charttime  any    albumin        131        0      159        0    210   26.2%
+  charttime  any    alt            112        0      117        0    271   22.4%
+  charttime  any    ast             99        0      116        0    285   19.8%
+  charttime  any    platelet        62        0       84        0    354   12.4%
+  charttime  any    TONG          1012        0      867        0   2121   25.3%
+  storetime  6h     creatinine      13        0      487        0      0    2.6%
+  storetime  6h     bilirubin       11        0      489        0      0    2.2%
+  storetime  6h     sodium          13        0      487        0      0    2.6%
+  storetime  6h     inr             10        0      490        0      0    2.0%
+  storetime  6h     albumin         10        0      490        0      0    2.0%
+  storetime  6h     alt             11        0      489        0      0    2.2%
+  storetime  6h     ast             11        0      489        0      0    2.2%
+  storetime  6h     platelet        12        0      488        0      0    2.4%
+  storetime  6h     TONG            91        0     3909        0      0    2.3%
+  storetime  12h    creatinine     105        0      394        0      1   21.0%
+  storetime  12h    bilirubin       96        0      404        0      0   19.2%
+  storetime  12h    sodium         106        0      393        0      1   21.2%
+  storetime  12h    inr             96        0      404        0      0   19.2%
+  storetime  12h    albumin         91        0      409        0      0   18.2%
+  storetime  12h    alt             97        0      403        0      0   19.4%
+  storetime  12h    ast             97        0      403        0      0   19.4%
+  storetime  12h    platelet       103        0      396        0      1   20.6%
+  storetime  12h    TONG           791        0     3206        0      3   19.8%
+  storetime  24h    creatinine     222        0      277        0      1   44.4%
+  storetime  24h    bilirubin      217        0      283        0      0   43.4%
+  storetime  24h    sodium         222        0      277        0      1   44.4%
+  storetime  24h    inr            217        0      283        0      0   43.4%
+  storetime  24h    albumin        213        0      287        0      0   42.6%
+  storetime  24h    alt            217        0      283        0      0   43.4%
+  storetime  24h    ast            216        0      283        0      1   43.2%
+  storetime  24h    platelet       220        0      279        0      1   44.0%
+  storetime  24h    TONG          1744        0     2252        0      4   43.6%
+  storetime  48h    creatinine     331        0      168        0      1   66.2%
+  storetime  48h    bilirubin      331        0      169        0      0   66.2%
+  storetime  48h    sodium         331        0      168        0      1   66.2%
+  storetime  48h    inr            333        0      167        0      0   66.6%
+  storetime  48h    albumin        329        0      171        0      0   65.8%
+  storetime  48h    alt            331        0      169        0      0   66.2%
+  storetime  48h    ast            330        0      169        0      1   66.0%
+  storetime  48h    platelet       332        0      167        0      1   66.4%
+  storetime  48h    TONG          2648        0     1348        0      4   66.2%
+  storetime  any    creatinine     499        0        0        0      1   99.8%
+  storetime  any    bilirubin      498        0        1        0      1   99.6%
+  storetime  any    sodium         498        0        0        0      2   99.6%
+  storetime  any    inr            499        0        1        0      0   99.8%
+  storetime  any    albumin        497        0        1        0      2   99.4%
+  storetime  any    alt            497        0        1        0      2   99.4%
+  storetime  any    ast            496        0        1        0      3   99.2%
+  storetime  any    platelet       498        0        0        0      2   99.6%
+  storetime  any    TONG          3982        0        5        0     13   99.6%
+  dischtime  6h     creatinine      56        0      444        0      0   11.2%
+  dischtime  6h     bilirubin       39        0      461        0      0    7.8%
+  dischtime  6h     sodium          56        0      444        0      0   11.2%
+  dischtime  6h     inr             43        0      457        0      0    8.6%
+  dischtime  6h     albumin         34        0      466        0      0    6.8%
+  dischtime  6h     alt             39        0      461        0      0    7.8%
+  dischtime  6h     ast             39        0      461        0      0    7.8%
+  dischtime  6h     platelet        54        0      446        0      0   10.8%
+  dischtime  6h     TONG           360        0     3640        0      0    9.0%
+  dischtime  12h    creatinine     347        0      153        0      0   69.4%
+  dischtime  12h    bilirubin      326        0      174        0      0   65.2%
+  dischtime  12h    sodium         350        0      150        0      0   70.0%
+  dischtime  12h    inr            332        0      168        0      0   66.4%
+  dischtime  12h    albumin        311        0      189        0      0   62.2%
+  dischtime  12h    alt            325        0      175        0      0   65.0%
+  dischtime  12h    ast            324        0      175        0      1   64.8%
+  dischtime  12h    platelet       350        0      150        0      0   70.0%
+  dischtime  12h    TONG          2665        0     1334        0      1   66.6%
+  dischtime  24h    creatinine     500        0        0        0      0  100.0%
+  dischtime  24h    bilirubin      500        0        0        0      0  100.0%
+  dischtime  24h    sodium         500        0        0        0      0  100.0%
+  dischtime  24h    inr            500        0        0        0      0  100.0%
+  dischtime  24h    albumin        500        0        0        0      0  100.0%
+  dischtime  24h    alt            500        0        0        0      0  100.0%
+  dischtime  24h    ast            499        0        0        0      1   99.8%
+  dischtime  24h    platelet       500        0        0        0      0  100.0%
+  dischtime  24h    TONG          3999        0        0        0      1  100.0%
+  dischtime  48h    creatinine     500        0        0        0      0  100.0%
+  dischtime  48h    bilirubin      500        0        0        0      0  100.0%
+  dischtime  48h    sodium         500        0        0        0      0  100.0%
+  dischtime  48h    inr            500        0        0        0      0  100.0%
+  dischtime  48h    albumin        500        0        0        0      0  100.0%
+  dischtime  48h    alt            500        0        0        0      0  100.0%
+  dischtime  48h    ast            499        0        0        0      1   99.8%
+  dischtime  48h    platelet       500        0        0        0      0  100.0%
+  dischtime  48h    TONG          3999        0        0        0      1  100.0%
+  dischtime  any    creatinine     500        0        0        0      0  100.0%
+  dischtime  any    bilirubin      500        0        0        0      0  100.0%
+  dischtime  any    sodium         500        0        0        0      0  100.0%
+  dischtime  any    inr            500        0        0        0      0  100.0%
+  dischtime  any    albumin        500        0        0        0      0  100.0%
+  dischtime  any    alt            500        0        0        0      0  100.0%
+  dischtime  any    ast            499        0        0        0      1   99.8%
+  dischtime  any    platelet       500        0        0        0      0  100.0%
+  dischtime  any    TONG          3999        0        0        0      1  100.0%
+
+[2b] To hop tot nhat: anchor=dischtime, cua_so=24h, khop 100.0% (so to hop cung diem: 3)
+  khop chi tren cap co gia tri (bo ca hai thieu): 100.0%
+  creatinine  khop  100.0% (lech 0)
+  bilirubin   khop  100.0% (lech 0)
+  sodium      khop  100.0% (lech 0)
+  inr         khop  100.0% (lech 0)
+  albumin     khop  100.0% (lech 0)
+  alt         khop  100.0% (lech 0)
+  ast         khop   99.8% (lech 1)
+  platelet    khop  100.0% (lech 0)
+
+[3] Phan bo |lech| trong cap 'ca hai co gia tri nhung khac nhau' (to hop tot nhat)
+  bien          <=0.1  (0.1,1]     >1
+  creatinine        0        0      0
+  bilirubin         0        0      0
+  sodium            0        0      0
+  inr               0        0      0
+  albumin           0        0      0
+  alt               0        0      0
+  ast               0        0      1
+  platelet          0        0      0
+
+[4] KET LUAN: TAI LAP DUOC (>=98% khop) (to hop dischtime/24h, khop tren cap co gia tri 100.0%; ca o hai ben thieu: 100.0%)

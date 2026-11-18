@@ -1,0 +1,11 @@
+split=test_heldout notes=480 prompt=v5.0 num_ctx=16384
+--- qwen3:14b ---
+notes=480 attempts=480 digest=bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8 n_digests=1 quant=Q4_K_M ollama=0.40.2 n_ollama_versions=1
+errors: 0
+ok=480; near_ctx_limit=0
+null_per_var (trong ok): {'creatinine': 33, 'bilirubin': 62, 'sodium': 32, 'inr': 416, 'albumin': 114, 'ast': 51, 'alt': 51, 'platelet': 273}
+prompt_eval_count min/median/max: 1529/4609/11933
+prompt_eval_count lan goi dau / median cac lan sau: 5513/4607
+ky_tu/token (median, xap xi): 2.44
+latency_s median/max: 72.5/450.5
+ollama ps: size_bytes=12265581442 size_vram_bytes=11378255461

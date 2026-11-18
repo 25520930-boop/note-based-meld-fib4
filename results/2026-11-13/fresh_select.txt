@@ -1,0 +1,21 @@
+so dong backup: 11585
+hash_rank lien tuc 1..N: CO
+note_id duy nhat trong backup: CO
+so note cohort goc: 500 (ky vong 500); co trong split: 500; split cung tap note_id voi cohort: CO
+so dong co hash_rank <= 500: 500
+note trong 500 dong dau trung note_id cohort goc: 500/500
+note cohort goc KHONG nam trong 500 dong dau: 0
+gia tri tham chieu khop (8 lab x 500, |diff|<=1e-6): 4000/4000
+gender khop: 500/500
+age_at_admission khop: 500/500
+subject_id khop: 500/500
+hadm_id khop: 500/500
+CONG TAI TAO: DAT
+dong backup: 11585
+bi loai vi hash_rank <= 500: 500
+trong doan duyet: bi loai vi benh nhan cu (cohort goc): 22
+trong doan duyet: bi loai vi benh nhan lap trong tap moi: 7
+hash_rank lon nhat da dung: 1009
+tap moi: 480 note / 480 benh nhan
+trung note cohort goc: 0; trung benh nhan cohort goc: 0 (assert)
+da ghi: fresh_selection.csv, fresh_note_ids.sql

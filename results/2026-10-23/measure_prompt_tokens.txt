@@ -1,0 +1,14 @@
+model=qwen3:1.7b measure_ctx=32768 top=10
+chars -> prompt_tokens (dai nhat truoc):
+  39460 -> 11933
+  32050 -> 9980
+  28675 -> 9452
+  28637 -> 9722
+  28261 -> 8965
+  28020 -> 9117
+  27642 -> 9011
+  26093 -> 8546
+  25183 -> 8730
+  24815 -> 8606
+max_prompt_tokens=11933; chars/token (top) median=3.07
+de xuat num_ctx >= 12445 (cho output JSON ~100 token + bien)

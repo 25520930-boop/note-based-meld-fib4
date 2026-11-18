@@ -1,0 +1,29 @@
+Layer B tong hop gan nhan, vong 1 (chi so dem)
+A. TRANG THAI CUOI CUNG
+  note co dong luu: 50; luu du 8 bien: 50; luu thieu bien: 0
+  bien           n  absent  co gia tri  uncertain  unc&absent  unc&co gt
+  creatinine    50       2          48          0           0          0
+  bilirubin     50       4          46          0           0          0
+  sodium        50       3          47          0           0          0
+  inr           50      42           8          1           0          1
+  albumin       50       8          42          0           0          0
+  ast           50       4          46          0           0          0
+  alt           50       4          46          0           0          0
+  platelet      50      30          20          0           0          0
+  TONG         400      97         303          1           0          1
+
+B. LICH SU THAY DOI GIUA CAC LAN LUU (append-only; moi lan luu = 8 dong)
+  note luu >=2 lan: 23/50; so lan luu lon nhat cua mot note: 4
+  (dem theo CHUYEN DOI giua hai lan luu lien tiep; mot o co the co nhieu loai doi)
+  bien         o doi       unc 1->0       unc 0->1  absent->co gt  co gt->absent    doi gia tri
+  creatinine       3              3              0              0              0              0
+  bilirubin        4              4              1              0              0              0
+  sodium           6              6              1              0              0              0
+  inr              0              0              0              0              0              0
+  albumin          3              3              0              0              0              0
+  ast              4              4              1              0              0              0
+  alt              4              4              1              0              0              0
+  platelet         1              1              0              0              0              0
+  TONG            25             25              4              0              0              0
+  note co it nhat 1 o doi: 6
+  ngay luu (UTC): 2026-10-13 .. 2026-10-14 (2 ngay khac nhau)

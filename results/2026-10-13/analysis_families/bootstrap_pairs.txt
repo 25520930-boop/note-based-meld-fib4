@@ -1,0 +1,104 @@
+BOOTSTRAP GHEP DOI - SO SANH MODEL v5
+CANH BAO: phan tich PHU / MO TA. Khong hieu chinh da so sanh (no multiplicity correction).
+CI 95% percentile; 'CI excludes 0' chi la dau hieu mo ta, khong phai ket luan xac nhan.
+split=test_heldout num_ctx=16384 B=2000 seed=2026
+notes: split N=480; chung cho moi model N=480; loai do thieu o >=1 model=0
+dong loi theo model (giu trong mau so, tinh la khong MATCH): gemma3:12b=0, qwen3:14b=0, llama3.1:8b=0, qwen3:8b=0
+MELD/FIB-4: N = so note tinh duoc CHO CA 2 model va oracle (loi/thieu bien bi loai khoi cap do).
+Ghi chu: TEMPORAL_ERROR mau so = dong GROUNDED; dong loi nam trong mau so do.
+
+=== qwen3:14b - gemma3:12b   (diff = model2 - model1; est1 = gemma3:12b, est2 = qwen3:14b) ===
+
+[Match rate (tight, tol chinh; NO_GT loai; loi = khong MATCH)]
+  creatinine  N=480    est1=0.829   est2=0.808   diff=-0.021  CI95=[-0.035, -0.008]  CI excludes 0
+  bilirubin   N=480    est1=0.750   est2=0.727   diff=-0.023  CI95=[-0.046, -0.002]  CI excludes 0
+  sodium      N=480    est1=0.675   est2=0.692   diff=0.017   CI95=[-0.002, 0.035]  
+  inr         N=480    est1=0.042   est2=0.077   diff=0.035   CI95=[0.015, 0.056]  CI excludes 0
+  albumin     N=480    est1=0.683   est2=0.660   diff=-0.023  CI95=[-0.042, -0.004]  CI excludes 0
+  alt         N=480    est1=0.669   est2=0.694   diff=0.025   CI95=[0.004, 0.046]  CI excludes 0
+  ast         N=480    est1=0.669   est2=0.688   diff=0.019   CI95=[0.004, 0.035]  CI excludes 0
+  platelet    N=480    est1=0.273   est2=0.275   diff=0.002   CI95=[-0.010, 0.015]  
+  POOLED      N=3840   est1=0.574   est2=0.578   diff=0.004   CI95=[-0.005, 0.013]  
+
+[TEMPORAL_ERROR / dong GROUNDED (tight, tol chinh)]
+  creatinine  N=404    est1=0.030   est2=0.035   diff=0.005   CI95=[-0.005, 0.015]  
+  bilirubin   N=385    est1=0.062   est2=0.062   diff=0.000   CI95=[-0.020, 0.021]  
+  sodium      N=364    est1=0.115   est2=0.088   diff=-0.027  CI95=[-0.053, -0.003]  CI excludes 0
+  inr         N=61     est1=0.066   est2=0.049   diff=-0.016  CI95=[-0.094, 0.057]  
+  albumin     N=341    est1=0.044   est2=0.029   diff=-0.015  CI95=[-0.036, 0.006]  
+  alt         N=354    est1=0.090   est2=0.068   diff=-0.023  CI95=[-0.049, 0.003]  
+  ast         N=351    est1=0.094   est2=0.068   diff=-0.026  CI95=[-0.047, -0.006]  CI excludes 0
+  platelet    N=145    est1=0.097   est2=0.076   diff=-0.021  CI95=[-0.064, 0.019]  
+  POOLED      N=2405   est1=0.073   est2=0.059   diff=-0.014  CI95=[-0.027, -0.002]  CI excludes 0
+
+[MELD 3.0 pure - MAE so voi oracle (don vi diem)]
+  ALL         N=16     est1=1.625   est2=1.500   diff=-0.125  CI95=[-0.833, 0.800]  
+
+[MELD 3.0 pure - ty le giu tier so voi oracle]
+  ALL         N=16     est1=0.875   est2=1.000   diff=0.125   CI95=[0.000, 0.312]  
+
+[MELD 3.0 hybrid (INR oracle) - MAE]
+  ALL         N=345    est1=0.458   est2=0.449   diff=-0.009  CI95=[-0.077, 0.063]  
+
+[MELD 3.0 hybrid (INR oracle) - ty le giu tier]
+  ALL         N=345    est1=0.959   est2=0.968   diff=0.009   CI95=[0.000, 0.020]  
+
+[FIB-4 pure - MAE so voi oracle]
+  ALL         N=180    est1=3.902   est2=4.440   diff=0.538   CI95=[-0.101, 1.549]  
+
+[FIB-4 pure - ty le giu tier so voi oracle]
+  ALL         N=180    est1=0.944   est2=0.950   diff=0.006   CI95=[0.000, 0.018]  
+
+[FIB-4 hybrid (PLT oracle) - MAE]
+  ALL         N=425    est1=1.440   est2=1.481   diff=0.041   CI95=[-0.128, 0.295]  
+
+[FIB-4 hybrid (PLT oracle) - ty le giu tier]
+  ALL         N=425    est1=0.955   est2=0.965   diff=0.009   CI95=[0.002, 0.019]  CI excludes 0
+
+=== qwen3:8b - llama3.1:8b   (diff = model2 - model1; est1 = llama3.1:8b, est2 = qwen3:8b) ===
+
+[Match rate (tight, tol chinh; NO_GT loai; loi = khong MATCH)]
+  creatinine  N=480    est1=0.767   est2=0.827   diff=0.060   CI95=[0.035, 0.087]  CI excludes 0
+  bilirubin   N=480    est1=0.581   est2=0.702   diff=0.121   CI95=[0.083, 0.158]  CI excludes 0
+  sodium      N=480    est1=0.635   est2=0.702   diff=0.067   CI95=[0.035, 0.098]  CI excludes 0
+  inr         N=480    est1=0.058   est2=0.092   diff=0.033   CI95=[0.019, 0.050]  CI excludes 0
+  albumin     N=480    est1=0.640   est2=0.683   diff=0.044   CI95=[0.021, 0.067]  CI excludes 0
+  alt         N=480    est1=0.637   est2=0.667   diff=0.029   CI95=[-0.002, 0.062]  
+  ast         N=480    est1=0.625   est2=0.619   diff=-0.006  CI95=[-0.040, 0.029]  
+  platelet    N=480    est1=0.252   est2=0.290   diff=0.038   CI95=[0.021, 0.056]  CI excludes 0
+  POOLED      N=3840   est1=0.524   est2=0.573   diff=0.048   CI95=[0.032, 0.066]  CI excludes 0
+
+[TEMPORAL_ERROR / dong GROUNDED (tight, tol chinh)]
+  creatinine  N=404    est1=0.082   est2=0.030   diff=-0.052  CI95=[-0.079, -0.025]  CI excludes 0
+  bilirubin   N=385    est1=0.094   est2=0.065   diff=-0.029  CI95=[-0.060, 0.000]  
+  sodium      N=364    est1=0.157   est2=0.077   diff=-0.080  CI95=[-0.121, -0.040]  CI excludes 0
+  inr         N=61     est1=0.082   est2=0.066   diff=-0.016  CI95=[-0.055, 0.000]  
+  albumin     N=341    est1=0.091   est2=0.038   diff=-0.053  CI95=[-0.082, -0.023]  CI excludes 0
+  alt         N=354    est1=0.127   est2=0.048   diff=-0.079  CI95=[-0.119, -0.042]  CI excludes 0
+  ast         N=351    est1=0.131   est2=0.048   diff=-0.083  CI95=[-0.123, -0.042]  CI excludes 0
+  platelet    N=145    est1=0.159   est2=0.062   diff=-0.097  CI95=[-0.152, -0.045]  CI excludes 0
+  POOLED      N=2405   est1=0.115   est2=0.052   diff=-0.063  CI95=[-0.088, -0.039]  CI excludes 0
+
+[MELD 3.0 pure - MAE so voi oracle (don vi diem)]
+  ALL         N=37     est1=3.324   est2=1.919   diff=-1.405  CI95=[-2.857, -0.231]  CI excludes 0
+
+[MELD 3.0 pure - ty le giu tier so voi oracle]
+  ALL         N=37     est1=0.811   est2=0.919   diff=0.108   CI95=[0.000, 0.242]  
+
+[MELD 3.0 hybrid (INR oracle) - MAE]
+  ALL         N=301    est1=0.608   est2=0.425   diff=-0.183  CI95=[-0.323, -0.057]  CI excludes 0
+
+[MELD 3.0 hybrid (INR oracle) - ty le giu tier]
+  ALL         N=301    est1=0.960   est2=0.977   diff=0.017   CI95=[0.000, 0.035]  
+
+[FIB-4 pure - MAE so voi oracle]
+  ALL         N=171    est1=4.174   est2=3.695   diff=-0.480  CI95=[-0.870, -0.147]  CI excludes 0
+
+[FIB-4 pure - ty le giu tier so voi oracle]
+  ALL         N=171    est1=0.924   est2=0.918   diff=-0.006  CI95=[-0.027, 0.012]  
+
+[FIB-4 hybrid (PLT oracle) - MAE]
+  ALL         N=365    est1=1.388   est2=1.428   diff=0.040   CI95=[-0.236, 0.482]  
+
+[FIB-4 hybrid (PLT oracle) - ty le giu tier]
+  ALL         N=365    est1=0.953   est2=0.973   diff=0.019   CI95=[0.006, 0.035]  CI excludes 0

@@ -1,0 +1,43 @@
+# Dem 3 tap test moi (stdout nguoi dung dan 2026-11-15; chi so dem). Hai tien trinh chay song song -> tom tat in 2 lan moi model.
+split=test_heldout notes=480 prompt=v5.0 num_ctx=16384
+split=test_heldout notes=480 prompt=v5.0 num_ctx=16384
+--- gemma3:12b ---
+notes=480 attempts=958 digest=b92b218582c521ba287f38f1d6057dcd3c6cbff036f13cac97b5d861f5e58ec3 n_digests=1 quant=Q4_K_M ollama=0.40.2 n_ollama_versions=1
+errors: 0
+ok=480; near_ctx_limit=0
+latency_s median/max: 90.9/4802.2
+ollama ps: size_bytes=8166414744 size_vram_bytes=8166414744
+--- gemma3:12b ---
+notes=480 attempts=959 digest=b92b218582c521ba287f38f1d6057dcd3c6cbff036f13cac97b5d861f5e58ec3 n_digests=1 quant=Q4_K_M ollama=0.40.2 n_ollama_versions=1
+errors: 0
+ok=480; near_ctx_limit=0
+latency_s median/max: 90.9/4802.2
+--- llama3.1:8b ---
+notes=480 attempts=959 digest=46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e n_digests=1 quant=Q4_K_M ollama=0.40.2 n_ollama_versions=1
+errors: 0
+ok=480; near_ctx_limit=0
+latency_s median/max: 48.0/178.3
+ollama ps: size_bytes=7008168181 size_vram_bytes=7008168181
+--- llama3.1:8b ---
+notes=480 attempts=960 digest=46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e n_digests=1 quant=Q4_K_M ollama=0.40.2 n_ollama_versions=1
+errors: 0
+ok=480; near_ctx_limit=0
+latency_s median/max: 48.0/178.3
+
+# scripts/compare_dup_attempts.py (lan dau vs lan cuoi moi note, cung file)
+--- gemma3:12b ---
+dong=959 note=480 dong_xong=959 dong_loi_tam_thoi=0 note_co_>=2_lan_xong=479 note_co_>=3_lan_xong=0
+note_giong_het=476/479 note_khac=3 o_khac=5/3832 (99.87% o giong)
+o_khac theo bien: {'creatinine': 0, 'bilirubin': 1, 'sodium': 1, 'inr': 1, 'albumin': 1, 'ast': 0, 'alt': 0, 'platelet': 1}
+khac cot error: 0; metadata khac (so note): {'digest': 0, 'ollama_version': 0, 'prompt_version': 0, 'seed': 0, 'num_ctx': 0}
+DIFFERENT
+--- llama3.1:8b ---
+dong=960 note=480 dong_xong=960 dong_loi_tam_thoi=0 note_co_>=2_lan_xong=480 note_co_>=3_lan_xong=0
+note_giong_het=479/480 note_khac=1 o_khac=3/3840 (99.92% o giong)
+o_khac theo bien: {'creatinine': 0, 'bilirubin': 0, 'sodium': 0, 'inr': 1, 'albumin': 1, 'ast': 1, 'alt': 0, 'platelet': 0}
+khac cot error: 0; metadata khac (so note): {'digest': 0, 'ollama_version': 0, 'prompt_version': 0, 'seed': 0, 'num_ctx': 0}
+DIFFERENT
+--- qwen3:14b ---
+dong=480 note=480 dong_xong=479 dong_loi_tam_thoi=1 note_co_>=2_lan_xong=0 note_co_>=3_lan_xong=0
+KHONG_CO_TRUNG
+# Main: digest Gemma/Llama trung ban goc (results/2026-10-13/heldout_gemma3_12b.txt, heldout_llama3.1_8b.txt); size_vram = size (100% GPU) nhu ban goc.

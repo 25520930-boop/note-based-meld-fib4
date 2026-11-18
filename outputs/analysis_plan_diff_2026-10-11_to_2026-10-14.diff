@@ -1,0 +1,18 @@
+diff --git a/outputs/analysis_plan_2026-10-11.md (commit 65983e8, 2026-10-11 11:29 +0700) b/outputs/analysis_plan.md (commit c49adb1, 2026-10-14 20:04 +0700)
+index 5e5a671..b670c34 100644
+--- a/outputs/analysis_plan_2026-10-11.md (commit 65983e8, 2026-10-11 11:29 +0700)
++++ b/outputs/analysis_plan.md (commit c49adb1, 2026-10-14 20:04 +0700)
+@@ -5,9 +5,10 @@
+ > Trạng thái: §1–§9 ĐÃ CHỐT (DECISIONS.md 2026-10-11).
+ 
+ ## 1. Câu hỏi nghiên cứu (cập nhật 2026-10-11, định hướng tạp chí)
+-Luận điểm trung tâm: trích xuất lab từ discharge summary để tính điểm lâm sàng thất bại chủ yếu vì yếu tố thời gian — model lấy nhầm thời điểm, và note thường không ghi giá trị mới nhất — làm đổi phân tầng nguy cơ.
+-- RQ1 (lõi). Khi giá trị mới nhất CÓ trong note, model có chọn sai thời điểm (TEMPORAL_ERROR) không, tách biệt với đọc sai/bịa/bỏ sót? Nhãn tự động kiểm chứng bằng Layer B (PPV).
+-- RQ2 (lõi). Note phản ánh lab mới nhất ở bao nhiêu % cặp note×biến (độc lập model), theo khoảng thời gian?
++> SỬA 2026-10-14 (người dùng quyết, ghi DECISIONS): ĐẢO TRỌNG TÂM. Bản 2026-10-11 viết "thất bại chủ yếu vì yếu tố thời gian — model lấy nhầm thời điểm, và note thường không ghi giá trị mới nhất". Bằng chứng khám phá post-hoc (decompose, 2026-10-13) không ủng hộ vế "model lấy nhầm thời điểm" là nguyên nhân chính. Mã RQ1–RQ5 giữ nguyên (script/phân tích tham chiếu mã này); chỉ đổi vai trò: RQ2 là TRỌNG TÂM, RQ1 là THỨ HAI. Các phân tích RQ1/RQ2 đã đăng ký (P1…) KHÔNG đổi; việc đảo là về trọng tâm báo cáo/diễn giải, quyết định SAU khi thấy kết quả khám phá nên ghi rõ trong bài (§Limitations).
++Luận điểm trung tâm (từ 2026-10-14): điểm lâm sàng tính từ discharge summary mất độ tin cậy chủ yếu vì note KHÔNG ghi (hoặc ghi giá trị cũ của) lab mới nhất, nên nhiều điểm không tính được hoặc sai tier; model chọn nhầm thời điểm khi giá trị mới nhất có trong note (TEMPORAL_ERROR) là hiện tượng có thật nhưng nhỏ hơn.
++- RQ2 (TRỌNG TÂM). Note phản ánh lab mới nhất ở bao nhiêu % cặp note×biến (độc lập model), theo khoảng thời gian? Phần mất tier/không tính được do note thiếu/cũ so với do model lỗi là bao nhiêu (phân rã mất tier: khám phá post-hoc)?
++- RQ1 (THỨ HAI). Khi giá trị mới nhất CÓ trong note, model có chọn sai thời điểm (TEMPORAL_ERROR) không, tách biệt với đọc sai/bịa/bỏ sót? Nhãn tự động kiểm chứng bằng Layer B (PPV). Nếu PPV thấp, kích thước hiệu ứng càng nhỏ.
+ - RQ3 (hệ quả). Lỗi làm đổi tier MELD 3.0 / FIB-4 ở bao nhiêu % ca, có lệch hệ thống không?
+ - RQ4 (độ vững). Kết quả có giữ khi đổi kích thước (Qwen3 1.7B–14B, kiểm định xu hướng) và đổi họ (gemma3:12b, llama3.1:8b, phân tích phụ)?
+ - RQ5 (khắc phục, phụ). (a) Thinking (qwen3:8b, tập con) có giảm lỗi thời điểm? (b) Để model tự tính điểm (Condition 1): lỗi số học so với lỗi trích xuất?

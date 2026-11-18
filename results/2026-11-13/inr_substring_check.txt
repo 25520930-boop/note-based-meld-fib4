@@ -1,0 +1,17 @@
+split=test_heldout N=480 (INR tight; substring = chuoi thuong, bat ky vi tri, khong ranh gioi tu)
+(1) So note co substring, theo ground_type INR (tight)
+  so note moi nhom: GROUNDED=61, STALE=49, MENTION_NO_VALUE=27, ABSENT=343, NO_GT=0
+  substring                             GROUNDED               STALE    MENTION_NO_VALUE              ABSENT
+  inr                                         61                  49                  27                   0
+  pt/inr                                       0                   0                   0                   0
+  pt-inr                                       0                   0                   0                   0
+  international normalized                     0                   0                   0                   0
+  international normalised                     0                   0                   0                   0
+  protime                                      0                   0                   0                   0
+  prothrombin                                  0                   0                   1                   0
+  coag                                        28                  22                  16                  80
+  (NO_GT: inr=0, pt/inr=0, pt-inr=0, international normalized=0, international normalised=0, protime=0, prothrombin=0, coag=0)
+(2) Nhom ABSENT
+  so note ABSENT co it nhat 1 trong ['international normali', 'protime', 'prothrombin']: 0
+  so note ABSENT co 'inr' dang substring (bat ky dau): 0
+  trong do 'inr' KHONG phai tu nguyen ven (\binr\b khong khop): 0

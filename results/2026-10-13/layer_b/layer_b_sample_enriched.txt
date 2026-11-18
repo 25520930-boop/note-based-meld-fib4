@@ -1,0 +1,5 @@
+split=test_heldout notes=480 models=6 excluded note_ids in split (from --exclude-ids)=50
+stratum T (TEMPORAL_ERROR): size=754
+stratum S (STALE): size=611
+drawn: T=40 S=10 (seed 20261012)
+written: layer_b_enriched_test_heldout.csv (50 rows)

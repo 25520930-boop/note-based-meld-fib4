@@ -1,0 +1,106 @@
+split=test_heldout N_note=480 N_cap=3840 (note x 8 bien) | cap khong co dong trong CSV=0 | dong CSV ngoai split=0
+LUU Y: storetime cua note chua duoc tai lieu hoa ro -> cac so duoi day la CAN (bound), KHONG phai thoi diem tac gia viet note.
+
+(a) Nhat quan GT: valuenum co khop GT cohort (|diff|<=1e-6)? (khop = tren cap co ca hai)
+  creatinine  khop 480/480 | ca hai thieu 0 | GT thieu nhung co lab 0 | lab thieu nhung co GT 0 | gia tri lech 0
+  bilirubin   khop 480/480 | ca hai thieu 0 | GT thieu nhung co lab 0 | lab thieu nhung co GT 0 | gia tri lech 0
+  sodium      khop 479/480 | ca hai thieu 0 | GT thieu nhung co lab 0 | lab thieu nhung co GT 0 | gia tri lech 1
+  inr         khop 480/480 | ca hai thieu 0 | GT thieu nhung co lab 0 | lab thieu nhung co GT 0 | gia tri lech 0
+  albumin     khop 480/480 | ca hai thieu 0 | GT thieu nhung co lab 0 | lab thieu nhung co GT 0 | gia tri lech 0
+  alt         khop 480/480 | ca hai thieu 0 | GT thieu nhung co lab 0 | lab thieu nhung co GT 0 | gia tri lech 0
+  ast         khop 479/480 | ca hai thieu 0 | GT thieu nhung co lab 0 | lab thieu nhung co GT 0 | gia tri lech 1
+  platelet    khop 480/480 | ca hai thieu 0 | GT thieu nhung co lab 0 | lab thieu nhung co GT 0 | gia tri lech 0
+  TONG        khop 3838/3840 | ca hai thieu 0 | GT thieu nhung co lab 0 | lab thieu nhung co GT 0 | gia tri lech 2
+
+(b) Theo bien va gop, chia theo ground_type (tight). Chi cap co lab moi tinh A/B; thieu storetime = cap co lab ma thieu storetime cua lab hoac cua note.
+
+  -- creatinine --
+  ground_type         N cap  co lab       A: lab_store>note_store     B: lab_charttime>note_store  thieu storetime
+  GROUNDED              404     404                      0 (0.0%)                        0 (0.0%)                0
+  STALE                  50      50                      0 (0.0%)                        0 (0.0%)                0
+  MENTION_NO_VALUE        4       4                      0 (0.0%)                        0 (0.0%)                0
+  ABSENT                 22      22                      1 (4.5%)                        1 (4.5%)                0
+  NO_GT                   0       0                           n/a                             n/a                0
+  ALL                   480     480                      1 (0.2%)                        1 (0.2%)                0
+
+  -- bilirubin --
+  ground_type         N cap  co lab       A: lab_store>note_store     B: lab_charttime>note_store  thieu storetime
+  GROUNDED              385     385                      0 (0.0%)                        0 (0.0%)                0
+  STALE                  62      62                      0 (0.0%)                        0 (0.0%)                0
+  MENTION_NO_VALUE       11      11                      0 (0.0%)                        0 (0.0%)                0
+  ABSENT                 22      22                      1 (4.5%)                        1 (4.5%)                0
+  NO_GT                   0       0                           n/a                             n/a                0
+  ALL                   480     480                      1 (0.2%)                        1 (0.2%)                0
+
+  -- sodium --
+  ground_type         N cap  co lab       A: lab_store>note_store     B: lab_charttime>note_store  thieu storetime
+  GROUNDED              364     364                      0 (0.0%)                        0 (0.0%)                0
+  STALE                  96      96                      0 (0.0%)                        0 (0.0%)                0
+  MENTION_NO_VALUE        4       4                      0 (0.0%)                        0 (0.0%)                0
+  ABSENT                 16      16                      1 (6.2%)                        1 (6.2%)                0
+  NO_GT                   0       0                           n/a                             n/a                0
+  ALL                   480     480                      1 (0.2%)                        1 (0.2%)                0
+
+  -- inr --
+  ground_type         N cap  co lab       A: lab_store>note_store     B: lab_charttime>note_store  thieu storetime
+  GROUNDED               61      61                      0 (0.0%)                        0 (0.0%)                0
+  STALE                  49      49                      0 (0.0%)                        0 (0.0%)                0
+  MENTION_NO_VALUE       27      27                      0 (0.0%)                        0 (0.0%)                0
+  ABSENT                343     343                      2 (0.6%)                        1 (0.3%)                0
+  NO_GT                   0       0                           n/a                             n/a                0
+  ALL                   480     480                      2 (0.4%)                        1 (0.2%)                0
+
+  -- albumin --
+  ground_type         N cap  co lab       A: lab_store>note_store     B: lab_charttime>note_store  thieu storetime
+  GROUNDED              341     341                      1 (0.3%)                        0 (0.0%)                0
+  STALE                  50      50                      0 (0.0%)                        0 (0.0%)                0
+  MENTION_NO_VALUE       11      11                      0 (0.0%)                        0 (0.0%)                0
+  ABSENT                 78      78                      1 (1.3%)                        1 (1.3%)                0
+  NO_GT                   0       0                           n/a                             n/a                0
+  ALL                   480     480                      2 (0.4%)                        1 (0.2%)                0
+
+  -- alt --
+  ground_type         N cap  co lab       A: lab_store>note_store     B: lab_charttime>note_store  thieu storetime
+  GROUNDED              354     354                      0 (0.0%)                        0 (0.0%)                0
+  STALE                  79      79                      0 (0.0%)                        0 (0.0%)                0
+  MENTION_NO_VALUE        2       2                      0 (0.0%)                        0 (0.0%)                0
+  ABSENT                 45      45                      1 (2.2%)                        1 (2.2%)                0
+  NO_GT                   0       0                           n/a                             n/a                0
+  ALL                   480     480                      1 (0.2%)                        1 (0.2%)                0
+
+  -- ast --
+  ground_type         N cap  co lab       A: lab_store>note_store     B: lab_charttime>note_store  thieu storetime
+  GROUNDED              351     351                      0 (0.0%)                        0 (0.0%)                0
+  STALE                  82      82                      0 (0.0%)                        0 (0.0%)                0
+  MENTION_NO_VALUE        2       2                      0 (0.0%)                        0 (0.0%)                0
+  ABSENT                 45      45                      1 (2.2%)                        1 (2.2%)                0
+  NO_GT                   0       0                           n/a                             n/a                0
+  ALL                   480     480                      1 (0.2%)                        1 (0.2%)                0
+
+  -- platelet --
+  ground_type         N cap  co lab       A: lab_store>note_store     B: lab_charttime>note_store  thieu storetime
+  GROUNDED              145     145                      0 (0.0%)                        0 (0.0%)                0
+  STALE                 306     306                      0 (0.0%)                        0 (0.0%)                0
+  MENTION_NO_VALUE        6       6                      0 (0.0%)                        0 (0.0%)                0
+  ABSENT                 23      23                      1 (4.3%)                        1 (4.3%)                0
+  NO_GT                   0       0                           n/a                             n/a                0
+  ALL                   480     480                      1 (0.2%)                        1 (0.2%)                0
+
+  -- GOP (8 bien) --
+  ground_type         N cap  co lab       A: lab_store>note_store     B: lab_charttime>note_store  thieu storetime
+  GROUNDED             2405    2405                      1 (0.0%)                        0 (0.0%)                0
+  STALE                 774     774                      0 (0.0%)                        0 (0.0%)                0
+  MENTION_NO_VALUE       67      67                      0 (0.0%)                        0 (0.0%)                0
+  ABSENT                594     594                      9 (1.5%)                        8 (1.3%)                0
+  NO_GT                   0       0                           n/a                             n/a                0
+  ALL                  3840    3840                     10 (0.3%)                        8 (0.2%)                0
+
+(c) Trung vi [IQR] gio (note_storetime - lab_storetime), gop 8 bien, theo ground_type:
+  GROUNDED           n=2405 trung vi=29.17 h [IQR 11.90, 60.25]
+  STALE              n=774 trung vi=30.85 h [IQR 12.00, 60.39]
+  MENTION_NO_VALUE   n=67 trung vi=30.12 h [IQR 12.62, 48.27]
+  ABSENT             n=594 trung vi=23.40 h [IQR 10.57, 61.98]
+  NO_GT              n=0
+  ALL                n=3840 trung vi=28.93 h [IQR 11.70, 60.38]
+  (so am = lab duoc luu SAU note; chi la dau hieu 'tac gia khong the thay'.)
+LUU Y: storetime cua note chua duoc tai lieu hoa ro -> cac so duoi day la CAN (bound), KHONG phai thoi diem tac gia viet note.

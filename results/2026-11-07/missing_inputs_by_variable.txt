@@ -1,0 +1,115 @@
+split=test_heldout N=480 (MISSING INPUTS BY VARIABLE among non-computable scores; EXPLORATORY post hoc; tight, tol 0.1; counts only)
+--- qwen3:1.7b | notes=480 ---
+  MELD pure: non-computable=371; other (all inputs present)=0
+    creatinine  null=   0  faithful=   0  omission=   0  sole=   0
+    bilirubin   null=  65  faithful=  32  omission=  33  sole=   7
+    sodium      null=   0  faithful=   0  omission=   0  sole=   0
+    inr         null= 364  faithful= 350  omission=  14  sole= 306
+    albumin     null=   6  faithful=   6  omission=   0  sole=   0
+  MELD hybrid: non-computable=65; other (all inputs present)=0
+    creatinine  null=   0  faithful=   0  omission=   0  sole=   0
+    bilirubin   null=  65  faithful=  32  omission=  33  sole=  59
+    sodium      null=   0  faithful=   0  omission=   0  sole=   0
+    albumin     null=   6  faithful=   6  omission=   0  sole=   0
+  FIB4 pure: non-computable=135; other (all inputs present)=4
+    alt         null=  22  faithful=  19  omission=   3  sole=   0
+    ast         null=  23  faithful=  19  omission=   4  sole=   1
+    platelet    null= 116  faithful= 115  omission=   1  sole= 107
+  FIB4 hybrid: non-computable=30; other (all inputs present)=6
+    alt         null=  22  faithful=  19  omission=   3  sole=   1
+    ast         null=  23  faithful=  19  omission=   4  sole=   2
+--- qwen3:4b | notes=480 ---
+  MELD pure: non-computable=427; other (all inputs present)=0
+    creatinine  null=  18  faithful=  18  omission=   0  sole=   0
+    bilirubin   null=  40  faithful=  39  omission=   1  sole=   0
+    sodium      null=  21  faithful=  21  omission=   0  sole=   0
+    inr         null= 419  faithful= 395  omission=  24  sole= 329
+    albumin     null=  88  faithful=  88  omission=   0  sole=   4
+  MELD hybrid: non-computable=98; other (all inputs present)=0
+    creatinine  null=  18  faithful=  18  omission=   0  sole=   0
+    bilirubin   null=  40  faithful=  39  omission=   1  sole=   8
+    sodium      null=  21  faithful=  21  omission=   0  sole=   0
+    albumin     null=  88  faithful=  88  omission=   0  sole=  54
+  FIB4 pure: non-computable=278; other (all inputs present)=0
+    alt         null=  43  faithful=  43  omission=   0  sole=   0
+    ast         null=  44  faithful=  44  omission=   0  sole=   1
+    platelet    null= 265  faithful= 262  omission=   3  sole= 234
+  FIB4 hybrid: non-computable=44; other (all inputs present)=0
+    alt         null=  43  faithful=  43  omission=   0  sole=   0
+    ast         null=  44  faithful=  44  omission=   0  sole=   1
+--- qwen3:8b | notes=480 ---
+  MELD pure: non-computable=413; other (all inputs present)=0
+    creatinine  null=  19  faithful=  19  omission=   0  sole=   0
+    bilirubin   null=  73  faithful=  50  omission=  23  sole=   4
+    sodium      null=  21  faithful=  21  omission=   0  sole=   0
+    inr         null= 402  faithful= 386  omission=  16  sole= 296
+    albumin     null=  89  faithful=  87  omission=   2  sole=   3
+  MELD hybrid: non-computable=117; other (all inputs present)=0
+    creatinine  null=  19  faithful=  19  omission=   0  sole=   0
+    bilirubin   null=  73  faithful=  50  omission=  23  sole=  26
+    sodium      null=  21  faithful=  21  omission=   0  sole=   0
+    albumin     null=  89  faithful=  87  omission=   2  sole=  40
+  FIB4 pure: non-computable=248; other (all inputs present)=1
+    alt         null=  75  faithful=  56  omission=  19  sole=   0
+    ast         null= 109  faithful=  71  omission=  38  sole=  23
+    platelet    null= 197  faithful= 194  omission=   3  sole= 138
+  FIB4 hybrid: non-computable=109; other (all inputs present)=0
+    alt         null=  75  faithful=  56  omission=  19  sole=   0
+    ast         null= 109  faithful=  71  omission=  38  sole=  34
+--- qwen3:14b | notes=480 ---
+  MELD pure: non-computable=432; other (all inputs present)=0
+    creatinine  null=  33  faithful=  28  omission=   5  sole=   1
+    bilirubin   null=  62  faithful=  49  omission=  13  sole=   2
+    sodium      null=  32  faithful=  29  omission=   3  sole=   0
+    inr         null= 416  faithful= 393  omission=  23  sole= 299
+    albumin     null= 114  faithful=  99  omission=  15  sole=   5
+  MELD hybrid: non-computable=133; other (all inputs present)=0
+    creatinine  null=  33  faithful=  28  omission=   5  sole=   1
+    bilirubin   null=  62  faithful=  49  omission=  13  sole=  15
+    sodium      null=  32  faithful=  29  omission=   3  sole=   0
+    albumin     null= 114  faithful=  99  omission=  15  sole=  62
+  FIB4 pure: non-computable=287; other (all inputs present)=0
+    alt         null=  51  faithful=  50  omission=   1  sole=   0
+    ast         null=  51  faithful=  50  omission=   1  sole=   0
+    platelet    null= 273  faithful= 268  omission=   5  sole= 236
+  FIB4 hybrid: non-computable=51; other (all inputs present)=0
+    alt         null=  51  faithful=  50  omission=   1  sole=   0
+    ast         null=  51  faithful=  50  omission=   1  sole=   0
+--- gemma3:12b | notes=480 ---
+  MELD pure: non-computable=452; other (all inputs present)=0
+    creatinine  null=  17  faithful=  17  omission=   0  sole=   1
+    bilirubin   null=  43  faithful=  42  omission=   1  sole=   1
+    sodium      null=  20  faithful=  20  omission=   0  sole=   0
+    inr         null= 443  faithful= 404  omission=  39  sole= 353
+    albumin     null=  90  faithful=  89  omission=   1  sole=   4
+  MELD hybrid: non-computable=99; other (all inputs present)=0
+    creatinine  null=  17  faithful=  17  omission=   0  sole=   1
+    bilirubin   null=  43  faithful=  42  omission=   1  sole=   7
+    sodium      null=  20  faithful=  20  omission=   0  sole=   0
+    albumin     null=  90  faithful=  89  omission=   1  sole=  51
+  FIB4 pure: non-computable=284; other (all inputs present)=0
+    alt         null=  49  faithful=  45  omission=   4  sole=   2
+    ast         null=  45  faithful=  45  omission=   0  sole=   0
+    platelet    null= 268  faithful= 266  omission=   2  sole= 235
+  FIB4 hybrid: non-computable=49; other (all inputs present)=0
+    alt         null=  49  faithful=  45  omission=   4  sole=   4
+    ast         null=  45  faithful=  45  omission=   0  sole=   0
+--- llama3.1:8b | notes=480 ---
+  MELD pure: non-computable=435; other (all inputs present)=0
+    creatinine  null=  30  faithful=  25  omission=   5  sole=   1
+    bilirubin   null= 125  faithful=  55  omission=  70  sole=   8
+    sodium      null=  33  faithful=  29  omission=   4  sole=   1
+    inr         null= 417  faithful= 390  omission=  27  sole= 264
+    albumin     null=  96  faithful=  93  omission=   3  sole=   2
+  MELD hybrid: non-computable=171; other (all inputs present)=0
+    creatinine  null=  30  faithful=  25  omission=   5  sole=   2
+    bilirubin   null= 125  faithful=  55  omission=  70  sole=  65
+    sodium      null=  33  faithful=  29  omission=   4  sole=   1
+    albumin     null=  96  faithful=  93  omission=   3  sole=  37
+  FIB4 pure: non-computable=280; other (all inputs present)=0
+    alt         null=  56  faithful=  51  omission=   5  sole=   0
+    ast         null=  59  faithful=  52  omission=   7  sole=   1
+    platelet    null= 260  faithful= 254  omission=   6  sole= 221
+  FIB4 hybrid: non-computable=59; other (all inputs present)=0
+    alt         null=  56  faithful=  51  omission=   5  sole=   0
+    ast         null=  59  faithful=  52  omission=   7  sole=   3

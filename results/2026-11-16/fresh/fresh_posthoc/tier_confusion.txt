@@ -1,0 +1,76 @@
+split=test_heldout N=480 models=6 B=2000 seed=20261020 (descriptive, post-hoc)
+
+===== MELD 3.0 =====  GT tier distribution (notes with oracle score): <=14: 278, 15-24: 140, >=25: 62  (N=480; tier 2 = SEVERE)
+
+-- condition=pure (PRIMARY) --
+model          N_gt N_comp ITS_acc  recall_ITS t0/t1/t2 (t2 95% CI)     recall_comp t0/t1/t2   bal_acc  kappa (95% CI)      
+qwen3:4b        480     83    14.8    8.6/ 24.3/ 21.0 [ 11.0, 32.3]      82.8/ 91.9/ 76.5         83.7  0.770 [0.644, 0.881]
+qwen3:8b        480     95    16.7   12.6/ 24.3/ 17.7 [  8.5, 28.6]      92.1/ 81.0/ 73.3         82.1  0.746 [0.620, 0.855]
+qwen3:14b       480     57    10.8    8.6/ 13.6/ 14.5 [  5.9, 23.9]      96.0/ 90.5/ 81.8         89.4  0.861 [0.729, 0.969]
+gemma3:12b      480     44     7.9    7.2/  5.7/ 16.1 [  6.9, 26.0]      90.9/ 72.7/ 90.9         84.8  0.786 [0.604, 0.928]
+llama3.1:8b     480     63    11.0    8.3/ 13.6/ 17.7 [  8.6, 27.9]      92.0/ 76.0/ 84.6         84.2  0.754 [0.598, 0.889]
+-- smallest model, reported separately --
+qwen3:1.7b      480    132    18.1   13.7/ 21.4/ 30.6 [ 19.6, 42.5]      62.3/ 62.5/ 82.6         69.1  0.498 [0.383, 0.608]
+   confusion (rows = GT tier 0/1/2, cols = pred tier 0/1/2/NC=not computable), per model:
+   qwen3:4b        24   4   1 249 |   1  34   2 103 |   0   4  13  45
+   qwen3:8b        35   3   0 240 |   3  34   5  98 |   0   4  11  47
+   qwen3:14b       24   1   0 253 |   1  19   1 119 |   0   2   9  51
+   gemma3:12b      20   2   0 256 |   0   8   3 129 |   0   1  10  51
+   llama3.1:8b     23   2   0 253 |   3  19   3 115 |   0   2  11  49
+   qwen3:1.7b      38   8  15 217 |   1  30  17  92 |   1   3  19  39
+
+-- condition=hybrid (ablation: INR/platelet from structured data) --
+model          N_gt N_comp ITS_acc  recall_ITS t0/t1/t2 (t2 95% CI)     recall_comp t0/t1/t2   bal_acc  kappa (95% CI)      
+qwen3:4b        480    369    73.5   73.4/ 75.0/ 71.0 [ 59.0, 81.4]      96.7/ 96.3/ 89.8         94.3  0.924 [0.886, 0.957]
+qwen3:8b        480    343    68.5   69.1/ 69.3/ 64.5 [ 52.1, 76.2]      98.5/ 92.4/ 93.0         94.6  0.928 [0.890, 0.961]
+qwen3:14b       480    334    67.9   70.5/ 65.0/ 62.9 [ 50.0, 74.5]      99.5/ 97.8/ 88.6         95.3  0.957 [0.927, 0.984]
+gemma3:12b      480    370    73.3   75.2/ 71.4/ 69.4 [ 57.4, 80.4]      97.7/ 92.6/ 89.6         93.3  0.914 [0.873, 0.951]
+llama3.1:8b     480    292    57.9   57.2/ 60.0/ 56.5 [ 43.5, 68.4]      97.5/ 93.3/ 89.7         93.5  0.917 [0.870, 0.957]
+-- smallest model, reported separately --
+qwen3:1.7b      480    408    70.8   67.6/ 75.7/ 74.2 [ 63.2, 84.4]      82.8/ 86.2/ 79.3         82.8  0.721 [0.660, 0.777]
+   confusion (rows = GT tier 0/1/2, cols = pred tier 0/1/2/NC=not computable), per model:
+   qwen3:4b       204   7   0  67 |   1 105   3  31 |   1   4  44  13
+   qwen3:8b       192   3   0  83 |   1  97   7  35 |   1   2  40  19
+   qwen3:14b      196   1   0  81 |   0  91   2  47 |   1   4  39  18
+   gemma3:12b     209   5   0  64 |   1 100   7  32 |   2   3  43  14
+   llama3.1:8b    159   4   0 115 |   3  84   3  50 |   1   3  35  23
+   qwen3:1.7b     188  38   1  51 |   6 106  11  17 |   3   9  46   4
+
+===== FIB-4 =====  GT tier distribution (notes with oracle score): <1.30: 138, 1.30-2.67: 109, >2.67: 233  (N=480; tier 2 = SEVERE)
+
+-- condition=pure (PRIMARY) --
+model          N_gt N_comp ITS_acc  recall_ITS t0/t1/t2 (t2 95% CI)     recall_comp t0/t1/t2   bal_acc  kappa (95% CI)      
+qwen3:4b        480    174    32.3   13.8/ 10.1/ 53.6 [ 46.8, 59.8]      70.4/ 68.8/ 95.4         78.2  0.731 [0.614, 0.828]
+qwen3:8b        480    205    35.2   19.6/ 16.5/ 53.2 [ 46.5, 59.3]      69.2/ 51.4/ 94.7         71.8  0.652 [0.545, 0.738]
+qwen3:14b       480    164    32.3   12.3/ 14.7/ 52.4 [ 45.5, 58.7]      85.0/ 84.2/ 97.6         88.9  0.860 [0.759, 0.939]
+gemma3:12b      480    164    31.2   14.5/  8.3/ 51.9 [ 45.2, 58.2]      80.0/ 64.3/ 96.8         80.4  0.778 [0.660, 0.877]
+llama3.1:8b     480    157    29.6   13.0/ 11.0/ 48.1 [ 41.6, 54.2]      78.3/ 63.2/ 97.4         79.6  0.768 [0.654, 0.866]
+-- smallest model, reported separately --
+qwen3:1.7b      480    332    42.5   23.2/ 17.4/ 65.7 [ 59.5, 71.9]      38.1/ 27.5/ 85.5         50.4  0.307 [0.220, 0.390]
+   confusion (rows = GT tier 0/1/2, cols = pred tier 0/1/2/NC=not computable), per model:
+   qwen3:4b        19   7   1 111 |   1  11   4  93 |   3   3 125 102
+   qwen3:8b        27   8   4  99 |   4  18  13  74 |   2   5 124 102
+   qwen3:14b       17   3   0 118 |   0  16   3  90 |   1   2 122 108
+   gemma3:12b      20   3   2 113 |   2   9   3  95 |   2   2 121 108
+   llama3.1:8b     18   4   1 115 |   1  12   6  90 |   2   1 112 118
+   qwen3:1.7b      32  16  36  54 |  10  19  40  40 |  10  16 153  54
+
+-- condition=hybrid (ablation: INR/platelet from structured data) --
+model          N_gt N_comp ITS_acc  recall_ITS t0/t1/t2 (t2 95% CI)     recall_comp t0/t1/t2   bal_acc  kappa (95% CI)      
+qwen3:4b        480    429    85.0   81.9/ 80.7/ 88.8 [ 84.5, 92.5]      95.8/ 88.0/ 98.1         94.0  0.922 [0.887, 0.951]
+qwen3:8b        480    373    75.4   77.5/ 74.3/ 74.7 [ 68.8, 79.7]      99.1/ 91.0/ 98.9         96.3  0.954 [0.923, 0.979]
+qwen3:14b       480    424    85.2   83.3/ 83.5/ 87.1 [ 82.9, 91.1]      98.3/ 91.0/ 98.1         95.8  0.944 [0.914, 0.970]
+gemma3:12b      480    430    85.6   83.3/ 82.6/ 88.4 [ 84.1, 92.1]      96.6/ 90.0/ 97.6         94.8  0.929 [0.897, 0.958]
+llama3.1:8b     480    414    81.7   79.0/ 76.1/ 85.8 [ 81.4, 89.8]      96.5/ 85.6/ 98.0         93.4  0.915 [0.876, 0.947]
+-- smallest model, reported separately --
+qwen3:1.7b      480    451    72.1   68.1/ 46.8/ 86.3 [ 81.6, 90.5]      74.0/ 49.0/ 91.4         71.5  0.620 [0.557, 0.683]
+   confusion (rows = GT tier 0/1/2, cols = pred tier 0/1/2/NC=not computable), per model:
+   qwen3:4b       113   4   1  20 |   2  88  10   9 |   0   4 207  22
+   qwen3:8b       107   1   0  30 |   3  81   5  20 |   0   2 174  57
+   qwen3:14b      115   2   0  21 |   1  91   8   9 |   0   4 203  26
+   gemma3:12b     115   3   1  19 |   2  90   8   9 |   1   4 206  22
+   llama3.1:8b    109   4   0  25 |   3  83  11  12 |   1   3 200  29
+   qwen3:1.7b      94  21  12  11 |  13  51  40   5 |   7  12 201  13
+
+ITS_acc = share of all oracle-computable notes whose tier the model reproduced (not computable = wrong).
+recall_ITS t2 = sensitivity for the SEVERE tier counting not-computable as a miss. bal_acc and kappa use computable notes only.

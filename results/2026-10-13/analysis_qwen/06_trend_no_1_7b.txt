@@ -1,0 +1,43 @@
+split=test_heldout models=['4b', '8b', '14b'] bien=7 dong=11520 (GEE logistic, cum note_id; OR moi lan gap doi kich thuoc; MIN_EVENTS=10)
+
+H1 Match | GROUNDED [chinh]
+  creatinine n=1212 su_kien={'4b': 388, '8b': 392, '14b': 385}  OR=0.91 [0.71, 1.15]  p=0.432  p_holm=1
+  bilirubin  n=1155 su_kien={'4b': 351, '8b': 337, '14b': 348}  OR=0.94 [0.80, 1.11]  p=0.473  p_holm=1
+  sodium     n=1092 su_kien={'4b': 325, '8b': 336, '14b': 329}  OR=1.09 [0.91, 1.30]  p=0.367  p_holm=1
+  inr        n=183 su_kien={'4b': 34, '8b': 40, '14b': 34}  OR=1.02 [0.77, 1.33]  p=0.908  p_holm=1
+  albumin    n=1023 su_kien={'4b': 323, '8b': 326, '14b': 316}  OR=0.82 [0.62, 1.08]  p=0.156  p_holm=1
+  alt        n=1062 su_kien={'4b': 328, '8b': 316, '14b': 329}  OR=1.00 [0.83, 1.20]  p=0.981  p_holm=1
+  ast        n=1053 su_kien={'4b': 325, '8b': 294, '14b': 326}  OR=0.98 [0.85, 1.13]  p=0.766  p_holm=1
+  (Holm m=7; khong uoc luong duoc: 0)
+
+H1' Match | moi dong co GT [phu]
+  creatinine n=1440 su_kien={'4b': 393, '8b': 397, '14b': 388}  OR=0.97 [0.91, 1.02]  p=0.204  p_holm=1
+  bilirubin  n=1440 su_kien={'4b': 352, '8b': 337, '14b': 349}  OR=0.98 [0.92, 1.04]  p=0.465  p_holm=1
+  sodium     n=1440 su_kien={'4b': 326, '8b': 337, '14b': 332}  OR=1.04 [0.98, 1.10]  p=0.217  p_holm=1
+  inr        n=1440 su_kien={'4b': 35, '8b': 44, '14b': 37}  OR=1.04 [0.92, 1.18]  p=0.521  p_holm=1
+  albumin    n=1440 su_kien={'4b': 325, '8b': 328, '14b': 317}  OR=0.96 [0.91, 1.01]  p=0.122  p_holm=0.857
+  alt        n=1440 su_kien={'4b': 330, '8b': 320, '14b': 333}  OR=1.01 [0.96, 1.06]  p=0.653  p_holm=1
+  ast        n=1440 su_kien={'4b': 327, '8b': 297, '14b': 330}  OR=1.00 [0.96, 1.05]  p=0.862  p_holm=1
+  (Holm m=7; khong uoc luong duoc: 0)
+
+H2a Temporal | Match hoac Temporal (T/(M+T))
+  creatinine n=1220 su_kien={'4b': 16, '8b': 12, '14b': 14}  OR=0.91 [0.75, 1.12]  p=0.384  p_holm=1  => KHONG DU CHINH XAC
+  bilirubin  n=1119 su_kien={'4b': 32, '8b': 25, '14b': 24}  OR=0.88 [0.72, 1.07]  p=0.2  p_holm=1  => KHONG DU CHINH XAC
+  sodium     n=1094 su_kien={'4b': 39, '8b': 28, '14b': 32}  OR=0.88 [0.74, 1.04]  p=0.141  p_holm=0.846  => KHONG DU CHINH XAC
+  inr        n=125 su_kien={'4b': 2, '8b': 4, '14b': 3}  OR=1.02 [0.98, 1.06]  p=0.284  p_holm=1  [KHONG TIN CAY: su kien<10]  => KHONG DU CHINH XAC (khong tin cay)
+             hoan vi trong note_id: p=0.655
+  albumin    n=1011 su_kien={'4b': 18, '8b': 13, '14b': 10}  OR=0.80 [0.62, 1.02]  p=0.0725  p_holm=0.507  => KHONG DU CHINH XAC
+  alt        n=1050 su_kien={'4b': 26, '8b': 17, '14b': 24}  OR=0.94 [0.76, 1.18]  p=0.613  p_holm=1  => KHONG DU CHINH XAC
+  ast        n=1021 su_kien={'4b': 26, '8b': 17, '14b': 24}  OR=0.95 [0.78, 1.15]  p=0.584  p_holm=1  => KHONG DU CHINH XAC
+  (Holm m=7; khong uoc luong duoc: 0)
+
+H2b Temporal | GROUNDED (T/grounded)
+  creatinine n=1212 su_kien={'4b': 16, '8b': 12, '14b': 14}  OR=0.91 [0.75, 1.11]  p=0.373  p_holm=1
+  bilirubin  n=1155 su_kien={'4b': 32, '8b': 25, '14b': 24}  OR=0.84 [0.68, 1.03]  p=0.0986  p_holm=0.591
+  sodium     n=1092 su_kien={'4b': 39, '8b': 28, '14b': 32}  OR=0.87 [0.73, 1.04]  p=0.12  p_holm=0.602
+  inr        n=183 su_kien={'4b': 2, '8b': 4, '14b': 3}  OR=1.24 [0.86, 1.79]  p=0.249  p_holm=0.997  [KHONG TIN CAY: su kien<10]
+             hoan vi trong note_id: p=0.443
+  albumin    n=1023 su_kien={'4b': 18, '8b': 13, '14b': 10}  OR=0.71 [0.54, 0.94]  p=0.0155  p_holm=0.109
+  alt        n=1062 su_kien={'4b': 26, '8b': 17, '14b': 24}  OR=0.93 [0.74, 1.18]  p=0.569  p_holm=1
+  ast        n=1053 su_kien={'4b': 26, '8b': 17, '14b': 24}  OR=0.93 [0.76, 1.15]  p=0.525  p_holm=1
+  (Holm m=7; khong uoc luong duoc: 0)

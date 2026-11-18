@@ -1,0 +1,28 @@
+split=test_heldout num_ctx=16384 models=['qwen3:4b', 'qwen3:8b', 'qwen3:14b', 'gemma3:12b', 'llama3.1:8b']
+N goc=480 N moi=480 B=2000 seed=20261020 (bootstrap theo note, doc lap trong moi tap; CI phan vi)
+
+R1 grounding gop 8 bien (tight), bien +-5
+  pooled        goc  62.6  moi  60.7  hieu  -2.0 [ -5.6,  +1.8]  KHONG DAT (+-5)   (dem goc 2405/3840, moi 2329/3840)
+
+R2 INR grounding (tight), bien +-5
+  INR Newcombe  goc  12.7  moi  16.9  hieu  +4.2 [ -0.3,  +8.7]  KHONG DAT (+-5)   (dem goc 61/480, moi 81/480) [CHINH]
+  INR bootstrap goc  12.7  moi  16.9  hieu  +4.2 [ -0.4,  +8.5]  KHONG DAT (+-5)   [tham khao]
+
+R3 MELD 3.0 ITS tier agreement, dieu kien pure, bien +-5 (DAT neu >= 4/5 model)
+  qwen3:4b      goc   9.0  moi  14.8  hieu  +5.8 [ +1.9,  +9.8]  KHONG DAT (+-5)   (dem goc 43/480, moi 71/480)
+  qwen3:8b      goc  12.1  moi  16.7  hieu  +4.6 [ +0.4,  +9.0]  KHONG DAT (+-5)   (dem goc 58/480, moi 80/480)
+  qwen3:14b     goc   9.2  moi  10.8  hieu  +1.7 [ -2.1,  +5.4]  KHONG DAT (+-5)   (dem goc 44/480, moi 52/480)
+  gemma3:12b    goc   4.8  moi   7.9  hieu  +3.1 [ +0.2,  +6.5]  KHONG DAT (+-5)   (dem goc 23/480, moi 38/480)
+  llama3.1:8b   goc   7.1  moi  11.0  hieu  +4.0 [ +0.4,  +7.5]  KHONG DAT (+-5)   (dem goc 34/480, moi 53/480)
+  => R3: 0/5 model DAT -> KHONG DAT
+
+R4 MELD 3.0 ITS tier agreement, dieu kien hybrid, bien +-8 (DAT neu >= 4/5 model)
+  qwen3:4b      goc  75.6  moi  73.5  hieu  -2.1 [ -7.3,  +3.5]  DAT (+-8)   (dem goc 363/480, moi 353/480)
+  qwen3:8b      goc  72.7  moi  68.5  hieu  -4.2 [-10.0,  +1.7]  KHONG DAT (+-8)   (dem goc 349/480, moi 329/480)
+  qwen3:14b     goc  70.0  moi  67.9  hieu  -2.1 [ -7.9,  +3.7]  DAT (+-8)   (dem goc 336/480, moi 326/480)
+  gemma3:12b    goc  75.8  moi  73.3  hieu  -2.5 [ -7.9,  +3.1]  DAT (+-8)   (dem goc 364/480, moi 352/480)
+  llama3.1:8b   goc  61.7  moi  57.9  hieu  -3.7 [ -9.8,  +2.5]  KHONG DAT (+-8)   (dem goc 296/480, moi 278/480)
+  => R4: 3/5 model DAT -> KHONG DAT
+
+Cau tong (§5, dua tren R2, R3, R4): 0/3 DAT -> "not replicated"
+R1 (bao rieng): KHONG DAT. R5, R6 khong tinh o day (xem 05_trend_confirm, eval_c1).
