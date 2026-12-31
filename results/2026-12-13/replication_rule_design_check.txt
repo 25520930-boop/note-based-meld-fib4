@@ -1,0 +1,10 @@
+observed 61/480 vs 81/480 (points): [4.2, -0.3, 8.7]
+observed 81/480 Wilson (points): [16.9, 13.8, 20.5]
+identical true rate 0.127: P(rule met), 480 vs 480 = 0.281
+identical true rate 0.148: P(rule met), 480 vs 480 = 0.175
+identical true rate 0.169: P(rule met), 480 vs 480 = 0.087
+new n=  480: half-width single proportion (p=0.15) 3.2; difference vs original 4.4
+new n= 1000: half-width single proportion (p=0.15) 2.2; difference vs original 3.7
+new n= 2000: half-width single proportion (p=0.15) 1.6; difference vs original 3.4
+new n= 5000: half-width single proportion (p=0.15) 1.0; difference vs original 3.1
+new n=10000: half-width single proportion (p=0.15) 0.7; difference vs original 3.1

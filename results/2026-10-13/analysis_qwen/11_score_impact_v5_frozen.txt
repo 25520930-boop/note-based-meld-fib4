@@ -1,0 +1,125 @@
+split=test_heldout N=480 num_ctx=16384; MELD 3.0 tier <=14/15-24/>=25; FIB-4 <1,30/1,30-2,67/>2,67 (sens: 2,0 neu tuoi>=65)
+--- qwen3:1.7b | dong loi=0 | chua chay=0 ---
+  MELD pure      N=109/480 (phu 22.7%)  MAE=10.04  MedAE=4.00  bias=+8.61  tier_giu=53.2%  over/under=41/10  p_sign=1.47e-05
+    shift (hang=GT tier, cot=pred tier):
+pred   0   1   2
+    GT              
+    0     19   4  18
+    1      3  17  19
+    2      0   7  22
+  MELD hybrid    N=415/480 (phu 86.5%)  MAE=1.68  MedAE=1.00  bias=+0.80  tier_giu=86.0%  over/under=41/17  p_sign=0.00223
+    shift (hang=GT tier, cot=pred tier):
+pred    0    1   2
+    GT                
+    0     202   23   0
+    1       4  107  18
+    2       1   12  48
+  FIB4 pure      N=345/480 (phu 71.9%)  MAE=25.72  MedAE=2.35  bias=+18.91  tier_giu=60.9%  over/under=88/47  p_sign=0.000527
+    shift (hang=GT tier, cot=pred tier):
+pred   0   1    2
+    GT               
+    0     24  14   34
+    1     11   8   40
+    2     11  25  178
+  FIB4 hybrid    N=450/480 (phu 93.8%)  MAE=4.89  MedAE=0.80  bias=+0.78  tier_giu=76.9%  over/under=69/35  p_sign=0.00111
+    shift (hang=GT tier, cot=pred tier):
+pred   0   1    2
+    GT               
+    0     74  20   22
+    1      8  48   27
+    2      6  21  224
+  FIB4 pure age  N=345/480 (phu 71.9%)  MAE=25.72  MedAE=2.35  bias=+18.91  tier_giu=61.2%  over/under=87/47  p_sign=0.000695
+  FIB4 hybrid age N=450/480 (phu 93.8%)  MAE=4.89  MedAE=0.80  bias=+0.78  tier_giu=78.0%  over/under=65/34  p_sign=0.00239
+--- qwen3:4b | dong loi=0 | chua chay=0 ---
+  MELD pure      N=53/480 (phu 11.0%)  MAE=2.34  MedAE=1.00  bias=+0.11  tier_giu=81.1%  over/under=5/5  p_sign=1
+    shift (hang=GT tier, cot=pred tier):
+pred   0   1   2
+    GT              
+    0     13   3   0
+    1      1  16   2
+    2      0   4  14
+  MELD hybrid    N=382/480 (phu 79.6%)  MAE=0.62  MedAE=0.00  bias=+0.03  tier_giu=95.0%  over/under=12/7  p_sign=0.359
+    shift (hang=GT tier, cot=pred tier):
+pred    0    1   2
+    GT                
+    0     200    9   0
+    1       1  116   3
+    2       1    5  47
+  FIB4 pure      N=202/480 (phu 42.1%)  MAE=4.75  MedAE=0.00  bias=-1.17  tier_giu=91.6%  over/under=14/3  p_sign=0.0127
+    shift (hang=GT tier, cot=pred tier):
+pred   0   1    2
+    GT               
+    0     20   4    3
+    1      0  10    7
+    2      0   3  155
+  FIB4 hybrid    N=436/480 (phu 90.8%)  MAE=1.46  MedAE=0.00  bias=-0.76  tier_giu=95.9%  over/under=15/3  p_sign=0.00754
+    shift (hang=GT tier, cot=pred tier):
+pred    0   1    2
+    GT                
+    0     107   7    3
+    1       0  71    5
+    2       0   3  240
+  FIB4 pure age  N=202/480 (phu 42.1%)  MAE=4.75  MedAE=0.00  bias=-1.17  tier_giu=91.1%  over/under=14/4  p_sign=0.0309
+  FIB4 hybrid age N=436/480 (phu 90.8%)  MAE=1.46  MedAE=0.00  bias=-0.76  tier_giu=96.3%  over/under=13/3  p_sign=0.0213
+--- qwen3:8b | dong loi=0 | chua chay=0 ---
+  MELD pure      N=67/480 (phu 14.0%)  MAE=1.90  MedAE=1.00  bias=-0.10  tier_giu=86.6%  over/under=3/6  p_sign=0.508
+    shift (hang=GT tier, cot=pred tier):
+pred   0   1   2
+    GT              
+    0     21   0   0
+    1      1  21   3
+    2      0   5  16
+  MELD hybrid    N=363/480 (phu 75.6%)  MAE=0.53  MedAE=0.00  bias=+0.19  tier_giu=96.1%  over/under=9/5  p_sign=0.424
+    shift (hang=GT tier, cot=pred tier):
+pred    0    1   2
+    GT                
+    0     192    5   0
+    1       0  111   4
+    2       0    5  46
+  FIB4 pure      N=232/480 (phu 48.3%)  MAE=4.94  MedAE=0.01  bias=-0.24  tier_giu=86.2%  over/under=29/3  p_sign=2.56e-06
+    shift (hang=GT tier, cot=pred tier):
+pred   0   1    2
+    GT               
+    0     29  10    6
+    1      1  16   13
+    2      0   2  155
+  FIB4 hybrid    N=371/480 (phu 77.3%)  MAE=1.40  MedAE=0.00  bias=-0.83  tier_giu=97.3%  over/under=8/2  p_sign=0.109
+    shift (hang=GT tier, cot=pred tier):
+pred    0   1    2
+    GT                
+    0     100   1    2
+    1       0  58    5
+    2       0   2  203
+  FIB4 pure age  N=232/480 (phu 48.3%)  MAE=4.94  MedAE=0.01  bias=-0.24  tier_giu=86.2%  over/under=29/3  p_sign=2.56e-06
+  FIB4 hybrid age N=371/480 (phu 77.3%)  MAE=1.40  MedAE=0.00  bias=-0.83  tier_giu=97.0%  over/under=8/3  p_sign=0.227
+--- qwen3:14b | dong loi=0 | chua chay=0 ---
+  MELD pure      N=48/480 (phu 10.0%)  MAE=2.23  MedAE=1.00  bias=-0.02  tier_giu=91.7%  over/under=2/2  p_sign=1
+    shift (hang=GT tier, cot=pred tier):
+pred   0   1   2
+    GT              
+    0     14   0   0
+    1      0  15   2
+    2      0   2  15
+  MELD hybrid    N=347/480 (phu 72.3%)  MAE=0.46  MedAE=0.00  bias=+0.10  tier_giu=96.8%  over/under=7/4  p_sign=0.549
+    shift (hang=GT tier, cot=pred tier):
+pred    0    1   2
+    GT                
+    0     189    4   0
+    1       1  105   3
+    2       0    3  42
+  FIB4 pure      N=193/480 (phu 40.2%)  MAE=4.21  MedAE=0.00  bias=-1.59  tier_giu=93.3%  over/under=9/4  p_sign=0.267
+    shift (hang=GT tier, cot=pred tier):
+pred   0   1    2
+    GT               
+    0     21   3    2
+    1      1  11    4
+    2      1   2  148
+  FIB4 hybrid    N=429/480 (phu 89.4%)  MAE=1.47  MedAE=0.00  bias=-0.68  tier_giu=96.5%  over/under=12/3  p_sign=0.0352
+    shift (hang=GT tier, cot=pred tier):
+pred    0   1    2
+    GT                
+    0     108   6    2
+    1       0  70    4
+    2       0   3  236
+  FIB4 pure age  N=193/480 (phu 40.2%)  MAE=4.21  MedAE=0.00  bias=-1.59  tier_giu=92.7%  over/under=9/5  p_sign=0.424
+  FIB4 hybrid age N=429/480 (phu 89.4%)  MAE=1.47  MedAE=0.00  bias=-0.68  tier_giu=97.0%  over/under=9/4  p_sign=0.267

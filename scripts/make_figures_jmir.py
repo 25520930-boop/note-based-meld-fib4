@@ -15,7 +15,7 @@ the paper does and adds the separate replication set. Inputs (aggregate only):
   Figure S2: results/2026-10-23/figures_v5/table_tier_shift.csv (counts per model x score x condition x tier pair)
   Figure S1: counts from the caption sources listed in FLOW_SOURCES (no file is read for the drawing itself)
 Cross-checks (assert): Figure S2 MELD cells equal the computable cells of Figure 1 for the four Qwen3 models; Figure 1
-ranges equal the numbers quoted in Results (Risk tiers under intention-to-score).
+ranges equal the numbers quoted in Results (Severity tiers under intention-to-score).
 Usage: python3 scripts/make_figures_jmir.py [figure2 figure3 figure1 figureS1 figureS2]   (default: all)
 """
 import sys
@@ -112,7 +112,7 @@ def _tier_matrix():
 
 
 def _check_figure1(data):
-    """Ranges quoted in Results (paper_draft, 'Risk tiers under intention-to-score')."""
+    """Ranges quoted in Results (paper_draft, 'Severity tiers under intention-to-score')."""
     import numpy as np
     five = [m for m in F1_MODELS if m != "qwen3:1.7b"]
     pct = lambda x: round(100 * x, 1)  # noqa: E731

@@ -1,0 +1,6 @@
+G3 R24-PANEL P8: so note du dieu kien (nguoi dung chay tren console, cong G0, 2026-11-25 ~00:06; Main chep tu anh chup man hinh nguoi dung gui). Chi so dem, khong id, khong text.
+Truy van: outputs/RUN_REQUEST_P8_eligible_count.md (cung FROM/JOIN/WHERE voi scripts/sql/layer_a_eligible_backup.sql).
+truy van chinh: n_eligible = 11585
+truy van phu: n_all_criteria_except_length = 11586; n_eligible = 11585
+=> bi loai chi vi note < 1000 ky tu: 1
+Khop results/2026-11-13/fresh_check_backup.txt:1 (so dong backup: 11585). So 11,584 o BOARD 2026-11-13 la sai.

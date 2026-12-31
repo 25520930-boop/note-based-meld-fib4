@@ -1,0 +1,32 @@
+label=original split=test_heldout N=480 (expected 480) tol=0.1 notes_missing_a_reference_value=0 (expected 0)
+
+== window=tight (primary) ==
+MELD 3.0 (5 laboratory inputs)
+  ALL inputs: latest value found (ceiling)                    41/480    8.5% [6.4, 11.4]
+  all except inr: latest value found                         307/480   64.0% [59.6, 68.1]
+  ALL inputs: some number near the keyword                    93/480   19.4% [16.1, 23.1]
+  all except inr: some number near the keyword               380/480   79.2% [75.3, 82.6]
+  notes by number of inputs with the latest value found: 0:49, 1:35, 2:25, 3:55, 4:275, 5:41
+FIB-4 (3 laboratory inputs)
+  ALL inputs: latest value found (ceiling)                   132/480   27.5% [23.7, 31.7]
+  all except platelet: latest value found                    349/480   72.7% [68.6, 76.5]
+  ALL inputs: some number near the keyword                   422/480   87.9% [84.7, 90.5]
+  all except platelet: some number near the keyword          433/480   90.2% [87.2, 92.6]
+  notes by number of inputs with the latest value found: 0:113, 1:16, 2:219, 3:132
+
+== window=legacy (sensitivity) ==
+MELD 3.0 (5 laboratory inputs)
+  ALL inputs: latest value found (ceiling)                    50/480   10.4% [8.0, 13.5]
+  all except inr: latest value found                         312/480   65.0% [60.6, 69.1]
+  ALL inputs: some number near the keyword                   105/480   21.9% [18.4, 25.8]
+  all except inr: some number near the keyword               386/480   80.4% [76.6, 83.7]
+  notes by number of inputs with the latest value found: 0:39, 1:35, 2:25, 3:58, 4:273, 5:50
+FIB-4 (3 laboratory inputs)
+  ALL inputs: latest value found (ceiling)                   143/480   29.8% [25.9, 34.0]
+  all except platelet: latest value found                    358/480   74.6% [70.5, 78.3]
+  ALL inputs: some number near the keyword                   425/480   88.5% [85.4, 91.1]
+  all except platelet: some number near the keyword          435/480   90.6% [87.7, 92.9]
+  notes by number of inputs with the latest value found: 0:99, 1:21, 2:217, 3:143
+
+Check against the manuscript (tight, latest value found): creatinine=404, bilirubin=385, sodium=364, inr=61, albumin=341, alt=354, ast=351, platelet=145
+CHECK: OK

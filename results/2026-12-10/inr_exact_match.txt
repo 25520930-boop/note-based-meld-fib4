@@ -1,0 +1,15 @@
+Nguon: scripts/g0_inr_exact_match.py (post hoc, DECISIONS 2026-12-10, R3); nguoi dung chay 2026-12-10 tren may (G0), dan stdout. Chi so dem tong hop.
+label=original split=test_heldout N=480 (expected 480) tol=0.1 window=tight exact_eps=1e-06
+0   notes in split                                                      480 / 480    100.0%
+1   INR-grounded (tight window, tol 0.1, locked logic; Table 1)          61 / 480     12.7%
+2a  grounded: reference INR written exactly                              40 / 61      65.6%
+2b  grounded: only within 0.1 (no exact value)                           21 / 61      34.4%
+3   grounded: >= 2 distinct numbers in the INR windows                   36 / 61      59.0%
+3b  grounded: a number > 0.1 from the reference also in the windows      34 / 61      55.7%
+label=fresh split=test_heldout N=480 (expected 480) tol=0.1 window=tight exact_eps=1e-06
+0   notes in split                                                      480 / 480    100.0%
+1   INR-grounded (tight window, tol 0.1, locked logic; Table 1)          81 / 480     16.9%
+2a  grounded: reference INR written exactly                              57 / 81      70.4%
+2b  grounded: only within 0.1 (no exact value)                           24 / 81      29.6%
+3   grounded: >= 2 distinct numbers in the INR windows                   40 / 81      49.4%
+3b  grounded: a number > 0.1 from the reference also in the windows      38 / 81      46.9%

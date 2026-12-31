@@ -1,0 +1,25 @@
+== 0. Nguon cot ==
+  dong split=480; cot: note_id, subject_id, hadm_id, gender, age_at_admission, dataset_split
+  gender: lay tu mimic_cohort_split_500.csv
+  age_at_admission: lay tu mimic_cohort_split_500.csv
+  anchor_year_group: KHONG CO CONG (khong doan)
+  anchor_age: KHONG CO CONG (khong doan)
+== 1. Don vi (1 ca = ?) ==
+  note_id: 480 dong, 480 duy nhat
+  subject_id duy nhat=480; hadm_id duy nhat=480; (subject_id,hadm_id) duy nhat=480
+  hadm_id lap lai (so hadm co >1 note)=0; thieu subject_id=0, thieu hadm_id=0
+  so benh nhan co >1 hadm_id: 0/480 (0.0%); phan bo so hadm/benh nhan: {1: 480}
+  so benh nhan co >1 note: 0/480 (0.0%); so ca thuoc benh nhan co >1 ca: 0
+  benh nhan xuat hien o >1 split (ro ri dev/held-out theo benh nhan): 0
+== 2. Split ==
+  dataset_split: {'test_heldout': 480}
+== 3. Tuoi ==
+  TOAN COHORT: n=480 trung vi=60 IQR=[50, 71] min=20 max=93; <18=0 >89=8 thieu=0
+  split=test_heldout: n=480 trung vi=60 IQR=[50, 71] min=20 max=93; <18=0 >89=8 thieu=0
+== 4. Gioi ==
+  TOAN COHORT: F=185/480 (38.5%) M=295/480 (61.5%) thieu/khac=0
+  split=test_heldout: F=185/480 (38.5%) M=295/480 (61.5%) thieu/khac=0
+== 5. anchor_year_group ==
+  KHONG CO CONG
+== 6. dev vs held-out (mo ta; dev chi ~20 ca nen KHONG kiem dinh) ==
+  khong co dung 2 nhan dev_tuning/test_heldout (co: ['test_heldout'])

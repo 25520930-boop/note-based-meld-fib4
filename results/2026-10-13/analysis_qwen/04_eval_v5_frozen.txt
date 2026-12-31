@@ -1,0 +1,69 @@
+split=test_heldout N=480 num_ctx=16384 (taxonomy v2 khoa; tol chinh 0.1)
+--- qwen3:1.7b | notes cham=480/480 | dong loi (tinh la Err, giu trong N)=0 ---
+--- qwen3:4b | notes cham=480/480 | dong loi (tinh la Err, giu trong N)=0 ---
+--- qwen3:8b | notes cham=480/480 | dong loi (tinh la Err, giu trong N)=0 ---
+--- qwen3:14b | notes cham=480/480 | dong loi (tinh la Err, giu trong N)=0 ---
+
+[qwen3:1.7b] mode=tight tol=primary
+       var   N  Match  Temp  Extr  Fab  Omis  Faith  Stale  NoGT  Err  F_stale  F_nonum
+creatinine 480    311    94     3   25     0      0     47     0    0        0        0
+ bilirubin 480    204   142     6   14    33     32     49     0    0        9       23
+    sodium 480    250   116     0   28     0      0     86     0    0        0        0
+       inr 480     38     8     3   46    14    350     21     0    0       22      328
+   albumin 480    259    90     5   76     0      6     44     0    0        0        6
+       alt 480    175    97    80   57     3     19     49     0    0        0       19
+       ast 480    113   104   131   62     4     19     47     0    0        1       18
+  platelet 480    117    26     4  130     1    115     87     0    0      112        3
+
+[qwen3:4b] mode=tight tol=primary
+       var   N  Match  Temp  Extr  Fab  Omis  Faith  Stale  NoGT  Err  F_stale  F_nonum
+creatinine 480    393    16     0    4     0     18     49     0    0        1       17
+ bilirubin 480    352    32     1    6     1     39     49     0    0        8       31
+    sodium 480    326    39     0    8     0     21     86     0    0        6       15
+       inr 480     35     2     1    7    24    395     16     0    0       32      363
+   albumin 480    325    18     0    6     0     88     43     0    0        6       82
+       alt 480    330    26     0    5     0     43     76     0    0        2       41
+       ast 480    327    26     0    5     0     44     78     0    0        2       42
+  platelet 480    130    16     0   13     3    262     56     0    0      240       22
+
+[qwen3:8b] mode=tight tol=primary
+       var   N  Match  Temp  Extr  Fab  Omis  Faith  Stale  NoGT  Err  F_stale  F_nonum
+creatinine 480    397    12     0    3     0     19     49     0    0        1       18
+ bilirubin 480    337    25     0    0    23     50     45     0    0       17       33
+    sodium 480    337    28     0    9     0     21     85     0    0        7       14
+       inr 480     44     4     1    9    16    386     20     0    0       25      361
+   albumin 480    328    13     0    7     2     87     43     0    0        6       81
+       alt 480    320    17     2    2    19     56     64     0    0       12       44
+       ast 480    297    17     2    2    38     71     53     0    0       27       44
+  platelet 480    139     9     0   60     3    194     75     0    0      171       23
+
+[qwen3:14b] mode=tight tol=primary
+       var   N  Match  Temp  Extr  Fab  Omis  Faith  Stale  NoGT  Err  F_stale  F_nonum
+creatinine 480    388    14     0    0     5     28     45     0    0        5       23
+ bilirubin 480    349    24     0    0    13     49     45     0    0       16       33
+    sodium 480    332    32     0    3     3     29     81     0    0       12       17
+       inr 480     37     3     1    3    23    393     20     0    0       28      365
+   albumin 480    317    10     0    1    15     99     38     0    0       12       87
+       alt 480    333    24     0    0     1     50     72     0    0        5       45
+       ast 480    330    24     0    0     1     50     75     0    0        5       45
+  platelet 480    132    11     0    4     5    268     60     0    0      240       28
+
+Tom tat Match theo model (tight/primary; legacy trong ngoac):
+  creatinine 1.7b=311(311)  4b=393(393)  8b=397(397)  14b=388(388)
+  bilirubin  1.7b=204(204)  4b=352(352)  8b=337(337)  14b=349(349)
+  sodium     1.7b=250(250)  4b=326(326)  8b=337(337)  14b=332(332)
+  inr        1.7b=38(38)  4b=35(35)  8b=44(44)  14b=37(37)
+  albumin    1.7b=259(259)  4b=325(325)  8b=328(328)  14b=317(317)
+  alt        1.7b=175(175)  4b=330(330)  8b=320(320)  14b=333(333)
+  ast        1.7b=113(113)  4b=327(327)  8b=297(297)  14b=330(330)
+  platelet   1.7b=117(117)  4b=130(130)  8b=139(139)  14b=132(132)
+
+Sensitivity tol=1.0 (tight): Match/Temp
+  qwen3:1.7b   sodium    308/90
+  qwen3:1.7b   platelet  122/27
+  qwen3:4b     sodium    364/34
+  qwen3:4b     platelet  135/16
+  qwen3:8b     sodium    368/29
+  qwen3:8b     platelet  143/10
+  qwen3:14b    sodium    359/32
+  qwen3:14b    platelet  137/12

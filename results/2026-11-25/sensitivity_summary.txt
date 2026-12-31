@@ -1,0 +1,4 @@
+Sensitivity summary (G3 R24-ROUND3): largest absolute change in tier agreement among scored notes, percentage points; source lines as Table S12 (D) and (E).
+D FIB-4 age-adjusted: max change = 1.1 (FIB-4 hybrid lines 24/32: 76.9 -> 78.0 (N=450))
+E two-step rounding: max change = 1.5 (pure qwen3:8b line 178: 86.6 -> 85.1 (N=67))
+D and E: max change = 1.5
